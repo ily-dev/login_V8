@@ -1,0 +1,189 @@
+
+<Terminal_SettingScreen>:
+    name: "terminal_setting_screen"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: app.theme_cls.backgroundColor
+
+        MDScrollView:
+            do_scroll_x: False
+            # Scrollbalken unsichtbar machen
+            bar_width: 0
+            
+            MDList:
+                id: container
+                spacing: "4dp" # Optional: Kleiner Abstand zwischen den Elementen
+
+		        # --- SEKTION: SCREEN (Label-Lösung) ---
+		        QListLabel:
+		        	text: "Screen"
+		        	
+		        # --- LISTEN-ELEMENTE ---
+
+            	#wie gehabt
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Status bar"
+                    MDListItemSupportingText:
+                        text: "Show/hide status bar"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Action bar"
+                    MDListItemSupportingText:
+                        text: "Choose the action bar's behavior"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Screen orientation"
+                    MDListItemSupportingText:
+                        text: "Choose the screen orientation behavoir"
+                        
+                # --- SEKTION: SCREEN (Label-Lösung) ---
+		        QListLabel:
+		        	text: "Text"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Font size"
+                    MDListItemSupportingText:
+                        text: "Choose character height in points"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Colors"
+                    MDListItemSupportingText:
+                        text: "Choose text colors"
+                        
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Default to UTF-8"
+                    MDListItemSupportingText:
+                        text: "Whether UTF-8 mode is enabled by default"
+                    MDCheckbox:
+                        active: True  
+                        on_active: app.on_checkbox_active(*args)
+
+				# --- SEKTION: SCREEN (Label-Lösung) ---
+		        QListLabel:
+		        	text: "Keyboard"
+		        	
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Black button behavior"
+                    MDListItemSupportingText:
+                        text: "Choose what pressing the back button does"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Control key"
+                    MDListItemSupportingText:
+                        text: "Choose control key"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Fn key"
+                    MDListItemSupportingText:
+                        text: "Choose Fn key"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Input Method"
+                    MDListItemSupportingText:
+                        text: "Choose input method for soft keyboard"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Alt key sends ESC"
+                    MDListItemSupportingText:
+                        text: "Alt key does not send ESC"
+                    MDCheckbox:
+                        active: False
+                        on_active: app.on_checkbox_active(*args)
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Use Keyboard Shortcuts"
+                    MDListItemSupportingText:
+                        text: "Ctrl Tabs , cycle window, CTRL-Shift-N, new window, CTRL-Shift-V, paste"
+                    MDCheckbox:
+                        active: True
+                        on_active: app.on_checkbox_active(*args)
+                
+                # --- SEKTION: SCREEN (Label-Lösung) ---
+		        QListLabel:
+		        	text: "Shell"
+		        	
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Terminal Type"
+                    MDListItemSupportingText:
+                        text: "What terminal type to teport to the shell"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Send Miouse events"
+                    MDListItemSupportingText:
+                        text: "Whether tag and scroll events should be sent as escape sequences to terminal"
+                    MDCheckbox:
+                        active: False
+                        on_active: app.on_checkbox_active(*args)
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Verify PATH entries"
+                    MDListItemSupportingText:
+                        text: "Whether inaccessible directories should be removed from PATH "
+                    MDCheckbox:
+                        active: True
+                        on_active: app.on_checkbox_active(*args)
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Allow PATH extensions"
+                    MDListItemSupportingText:
+                        text: "Whether other apps should be allowed to provide additional commands add to Path"
+                    MDCheckbox:
+                        active: True
+                        on_active: app.on_checkbox_active(*args)
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Allow PATH prepend"
+                    MDListItemSupportingText:
+                        text: "Whether other apps should be allowed to override existing commands add to the beginning of PATH"
+                    MDCheckbox:
+                        active: True
+                        on_active: app.on_checkbox_active(*args)
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "HOME folder"
+                    MDListItemSupportingText:
+                        text: "Path to be writable folder to be used as HOME"
+                        
+                        
+        # 3. DER SPACER (Wichtig!)
+        # Dieses Widget drückt alles nach oben, falls die Liste kurz ist
+        Widget:
+            size_hint_y: None
+            height: "0dp" # Oder weglassen, wenn die Liste den Rest füllen soll

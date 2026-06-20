@@ -1,0 +1,63 @@
+# Ganz oben in deine main2.kv (außerhalb aller anderen Blöcke)
+<MDActionTopAppBarButton>:
+    theme_icon_color: "Custom"
+    icon_color: app.theme_cls.backgroundColor
+
+# Top Toolbar
+<TopTool>:
+    id: my_tool
+    type: "small"
+    size_hint_y: None
+    height: "48dp"
+    title_text: "leer"
+    theme_bg_color: "Custom"
+    md_bg_color: app.theme_cls.primaryColor
+    
+    MDTopAppBarLeadingButtonContainer:
+        MDActionTopAppBarButton:
+            icon: "menu"
+            on_release: app.toggle_sidebar("toggle")
+
+    MDTopAppBarTitle:
+        # Der Titel in der Mitte/Links
+        text: root.title_text
+        pos_hint: {"center_x": .5}
+
+        theme_bg_color: "Custom"
+        text_color: app.theme_cls.backgroundColor
+
+    MDTopAppBarTrailingButtonContainer:
+        MDActionTopAppBarButton:
+            id: light_button
+            icon: "weather-sunny" if app.theme_cls.theme_style == "Light" else "weather-night"
+            on_release: app.toggle_theme(True)
+            
+        MDActionTopAppBarButton:
+            id: aussen
+            icon: "compass" if app.theme_cls.theme_style == "Light" else "map-marker-radius"
+            on_release: app.navigate_to("login") # (Außen)
+            
+        MDActionTopAppBarButton:
+            id: innen
+            icon: "navigation" if app.theme_cls.theme_style == "Light" else "compass"
+            on_release: app.navigate_to("termux") # (Außen)
+            
+        
+        MDActionTopAppBarButton:
+            id: update
+            icon: "console" if app.theme_cls.theme_style == "Light" else "console-line"
+            on_release: app.send_update(True)
+            
+        MDActionTopAppBarButton:
+            id: terminal
+            icon: "console-line" if app.theme_cls.theme_style == "Light" else "console"
+            on_release: app.open_terminal()
+            
+            
+
+    MDTopAppBarTrailingButtonContainer:
+        MDActionTopAppBarButton:
+            id: dot_button
+            icon: "dots-vertical"
+            theme_bg_color: "Custom"
+            on_release: root.open_menu(self)

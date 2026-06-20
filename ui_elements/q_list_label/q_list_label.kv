@@ -1,0 +1,16 @@
+# q_list_label.kv
+
+<QListLabel>:
+    # Hier definieren wir das Aussehen
+    theme_text_color: "Custom"
+    text_color: root.text_color  # Verknüpft mit der Python-Property
+    font_style: "Title"
+    role: "small"
+    bold: True
+    halign: "left"
+    valign: "center"
+    
+    size_hint_y: None
+    height: "48dp"
+    padding: "16dp", 0
+    md_bg_color: self.theme_cls.backgroundColor

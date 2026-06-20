@@ -1,0 +1,48 @@
+<TerminalScreen>:
+    name: "terminal"
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "10dp"
+        spacing: "10dp"
+
+        # Button-Leiste oben
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: "50dp"
+            spacing: "10dp"
+
+            MDButton:
+                id: btn_start
+                style: "filled"
+                size_hint_x: 0.5
+                on_release: root.start_terminal()
+                
+                MDButtonText:
+                    text: "Terminal starten"
+
+            MDButton:
+                id: btn_stop
+                style: "outlined"
+                size_hint_x: 0.5
+                disabled: True
+                on_release: root.stop_terminal()
+                
+                MDButtonText:
+                    text: "Beenden"
+                    
+            MDButton:
+                id: btn_clear
+                style: "outlined"
+                size_hint_x: 0.5
+                on_release: root.clear()
+                MDButtonText:
+                    text: "Clear"
+
+        # Der sichere, schwarze Container (Verursacht keine Abstürze)
+        MDBoxLayout:
+            id: terminal_container
+            size_hint: (1, 1)
+            md_bg_color: 0.2, 0.2, 0.2, 1  # Grau, undurchsichtig

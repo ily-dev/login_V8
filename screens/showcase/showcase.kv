@@ -1,0 +1,153 @@
+<ColoredLabel@Label>:
+    font_size: '32sp'
+    color: .6, .6, .6, 1
+    canvas.before:
+        Color:
+            rgb: .1, .1, .1
+        Rectangle:
+            pos: self.x + 2, self.y + 2
+            size: self.width - 4, self.height - 4
+
+
+<ShowcaseScreen>:
+    name: 'Carousel'
+    MDBoxLayout:
+        orientation: 'vertical'
+        md_bg_color: 0, 0, 0, 1
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarTitle:
+                text: "Lineare Steuerung"
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "55dp"
+            md_bg_color: .1, .1, .1, 1
+            ScrollView:
+                id: tab_scroll
+                do_scroll_y: False
+                do_scroll_x: False
+                bar_width: 0
+                MDFloatLayout:
+                    adaptive_width: True
+                    MDBoxLayout:
+                        id: button_box
+                        adaptive_width: True
+                        spacing: "15dp"
+                        padding: ["10dp", 0]
+                        
+                        MDButton:
+                            id: tab_btn_0
+                            style: "text"
+                            on_release: root.jump_to_slide(0)
+                            MDButtonText:
+                                text: "Slide 1"
+                        MDButton:
+                            id: tab_btn_1
+                            style: "text"
+                            on_release: root.jump_to_slide(1)
+                            MDButtonText:
+                                text: "Slide 2"
+                        MDButton:
+                            id: tab_btn_2
+                            style: "text"
+                            on_release: root.jump_to_slide(2)
+                            MDButtonText:
+                                text: "Slide 3"
+                        MDButton:
+                            id: tab_btn_3
+                            style: "text"
+                            on_release: root.jump_to_slide(3)
+                            MDButtonText:
+                                text: "Slide 4"
+                        MDButton:
+                            id: tab_btn_4
+                            style: "text"
+                            on_release: root.jump_to_slide(4)
+                            MDButtonText:
+                                text: "Slide 5"
+                        MDButton:
+                            id: tab_btn_5
+                            style: "text"
+                            on_release: root.jump_to_slide(5)
+                            MDButtonText:
+                                text: "Slide 6"
+                        MDButton:
+                            id: tab_btn_6
+                            style: "text"
+                            on_release: root.jump_to_slide(6)
+                            MDButtonText:
+                                text: "Slide 7"
+                        MDButton:
+                            id: tab_btn_7
+                            style: "text"
+                            on_release: root.jump_to_slide(7)
+                            MDButtonText:
+                                text: "Slide 8"
+
+                    MDWidget:
+                        id: indicator
+                        size_hint: None, None
+                        height: "3.5dp"
+                        y: 0
+                        md_bg_color: 0, 1, 0, 1
+
+        Carousel:
+            id: carousel_main
+            loop: False
+            size_hint_y: 0.6
+            on__offset: root.on_carousel_move(self)
+            ColoredLabel:
+                text: "FENSTER 1"
+            ColoredLabel:
+                text: "FENSTER 2"
+            ColoredLabel:
+                text: "FENSTER 3"
+            ColoredLabel:
+                text: "FENSTER 4"
+            ColoredLabel:
+                text: "FENSTER 5"
+            ColoredLabel:
+                text: "FENSTER 6"
+            ColoredLabel:
+                text: "FENSTER 7"
+            ColoredLabel:
+                text: "FENSTER 8"
+
+        Carousel:
+            id: carousel_sync
+            loop: False
+            size_hint_y: 0.2
+            scroll_timeout: 0
+            MDLabel:
+                text: "INFO 1"
+                halign: "center"
+            MDLabel:
+                text: "INFO 2"
+                halign: "center"
+            MDLabel:
+                text: "INFO 3"
+                halign: "center"
+            MDLabel:
+                text: "INFO 4"
+                halign: "center"
+            MDLabel:
+                text: "INFO 5"
+                halign: "center"
+            MDLabel:
+                text: "INFO 6"
+                halign: "center"
+            MDLabel:
+                text: "INFO 7"
+                halign: "center"
+            MDLabel:
+                text: "INFO 8"
+                halign: "center"
+
+        MDButton:
+            style: "text"
+            pos_hint: {"center_x": .5}
+            on_release: root.manager.current = "pip_screen"
+            MDButtonText:
+                text: "Zurück"

@@ -1,0 +1,131 @@
+
+<SSHTerminalScreen>:
+    
+    md_bg_color: self.theme_cls.backgroundColor
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: dp(4)
+        padding: dp(8)
+        
+        # Status-Bar
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            md_bg_color: self.theme_cls.surfaceContainerColor
+            padding: dp(8)
+            spacing: dp(8)
+            
+            MDLabel:
+                text: "SSH: " + root.status_text
+                font_size: '14sp'
+                theme_text_color: "Custom"
+                text_color: (0, 1, 0, 1) if root.is_connected else (1, 0, 0, 1)
+                size_hint_x: 0.4
+            
+            MDLabel:
+                text: "Host: localhost:2222"
+                font_size: '12sp'
+                theme_text_color: "Secondary"
+                size_hint_x: 0.3
+            
+            MDLabel:
+                text: "User: test"
+                font_size: '12sp'
+                theme_text_color: "Secondary"
+                size_hint_x: 0.3
+        
+        # Terminal-Output
+        MDCard:
+            orientation: 'vertical'
+            size_hint_y: 0.7
+            md_bg_color: (0.05, 0.05, 0.05, 1)  # Dunkler Hintergrund
+            radius: dp(8)
+            padding: dp(8)
+            
+            MDScrollView:
+                id: terminal_scroll
+                bar_width: dp(4)
+                bar_color: (0.5, 0.5, 0.5, 0.5)
+                bar_inactive_color: (0.3, 0.3, 0.3, 0.3)
+                
+                TextInput:
+                    id: terminal_output
+                    readonly: True
+                    multiline: True
+                    font_name: "RobotoMono-Regular"
+                    font_size: '14sp'
+                    background_color: (0, 0, 0, 0)
+                    foreground_color: (0, 1, 0, 1)  # Grün wie Terminal
+                    cursor_color: (0, 1, 0, 1)
+                    text: "SSH Terminal bereit\n"
+                    size_hint_y: None
+                    height: max(self.minimum_height, 400)
+        
+        # Eingabezeile
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            spacing: dp(8)
+            
+            MDTextField:
+                id: cmd_input
+                mode: "outlined"
+                hint_text: "Befehl eingeben..."
+                size_hint_x: 0.7
+                on_text_validate: root.send_command()
+                MDTextFieldHintText:
+                    text: "Befehl eingeben..."
+            
+            MDButton:
+                style: "filled"
+                size_hint_x: 0.15
+                on_release: root.send_command()
+                MDButtonText:
+                    text: "SENDEN"
+            
+            MDButton:
+                style: "tonal"
+                size_hint_x: 0.15
+                on_release: root.clear_output()
+                MDButtonText:
+                    text: "CLEAR"
+        
+        # Action Buttons
+        MDBoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(8)
+            
+            MDButton:
+                style: "filled"
+                size_hint_x: 0.25
+                on_release: root.connect_ssh()
+                MDButtonText:
+                    text: "🔌 CONNECT"
+            
+            MDButton:
+                style: "tonal"
+                size_hint_x: 0.25
+                on_release: root.disconnect_ssh()
+                MDButtonText:
+                    text: "🚫 DISCONNECT"
+            
+            MDButton:
+                style: "tonal"
+                size_hint_x: 0.25
+                on_release: 
+                    root.append_output("📋 Aktive Prozesse:\n")
+                    root.send_command()
+                MDButtonText:
+                    text: "📋 PS"
+            
+            MDButton:
+                style: "tonal"
+                size_hint_x: 0.25
+                on_release: 
+                    root.append_output("📂 Dateien:\n")
+                    root.ids.cmd_input.text = "ls -la"
+                    root.send_command()
+                MDButtonText:
+                    text: "📂 LS"

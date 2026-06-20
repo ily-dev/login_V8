@@ -1,0 +1,44 @@
+<Code_Analysis>:
+    name: "code_analysis"
+
+    MDBoxLayout:
+        orientation: "vertical"
+                
+        TopSelect:
+        	title: "Code analysis"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        MDScrollView:
+            MDList:
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Show refactor"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Show convention"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Show warning"
+                    MDSwitch:
+                    	active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Show error"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Show fatal"
+                    MDSwitch:
+                        active: False

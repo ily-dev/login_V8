@@ -1,0 +1,41 @@
+<MDActionTopAppBarButton>:
+	theme_icon_color: "Custom"
+    icon_color: app.theme_cls.backgroundColor
+
+<MDTopAppBarTitle>:
+    theme_bg_color: "Custom"
+    text_color: app.theme_cls.backgroundColor
+
+
+<TopSelect>:
+    adaptive_height: True
+    orientation: "vertical"
+    
+
+    MDTopAppBar:
+        type: "small"
+        height: "48dp"
+        theme_bg_color: "Custom"
+        md_bg_color: app.theme_cls.primaryColor
+    
+
+        # --- LINKE SEITE (Leading) ---
+        MDTopAppBarLeadingButtonContainer:
+            # Zeige den Button nur, wenn side == "left"
+            MDActionTopAppBarButton:
+                icon: root.icon if root.side == "left" else ""
+                disabled: True if root.side == "right" else False
+                opacity: 1 if root.side == "left" else 0
+                on_release: if root.side == "left":  root.dispatch('on_action') 
+
+        MDTopAppBarTitle:
+            text: root.title
+
+        # --- RECHTE SEITE (Trailing) ---
+        MDTopAppBarTrailingButtonContainer:
+            # Zeige den Button nur, wenn side == "right"
+            MDActionTopAppBarButton:
+                icon: root.icon if root.side == "right" else ""
+                disabled: True if root.side == "left" else False
+                opacity: 1 if root.side == "right" else 0
+                on_release: if root.side == "right": root.dispatch('on_action') 

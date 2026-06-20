@@ -1,0 +1,49 @@
+<LoginScreen>:
+    name: "login"
+    MDBoxLayout:
+        orientation: 'vertical'
+	    MDFloatLayout:
+	        MDLabel:
+	            text: "Login"
+	            halign: "center"
+	            pos_hint: {"center_x": .5, "center_y": .90}
+	            font_size: "18sp" 
+	
+	        MDTextField:
+	            font_size: "18sp" 
+	            pos_hint: {"center_x": .5, "center_y": .80}
+	            mode: "outlined"
+	            hint_text: "Benutzername"
+	            MDTextFieldLeadingIcon:
+	                icon: "account"
+	            MDTextFieldHintText:
+	                text:'Benutzername_eingeben'
+	            
+	
+	        MDTextField:
+	            font_size: "18sp" 
+	            pos_hint: {"center_x": .5, "center_y": .70}
+	            hint_text: "Password"
+	            password: True
+	            mode: "outlined"
+	            MDTextFieldLeadingIcon:
+	                id: lock
+	                icon: "lock"
+	        	MDTextFieldHintText:
+	                text:'Password_eingeben'
+	
+	        MDButton:
+	            style: "filled"
+	            #height: "196dp"
+	            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+	            size_hint_x: 1
+	            
+	            on_release: root.manager.current = "pip_screen"
+	            MDButtonText:
+	                text: "Start"
+	                padding: "120dp" 
+	                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+	                
+	        
+                
+                

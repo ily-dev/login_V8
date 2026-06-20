@@ -1,0 +1,126 @@
+#:import hex_color kivy.utils.get_color_from_hex
+
+<Editor>:
+    name: "editor"
+    md_bg_color: self.theme_cls.backgroundColor
+
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        TopSelect:
+        	title: "Editor"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        MDScrollView:
+            do_scroll_x: False
+            
+            MDList:
+                padding: "8dp"
+                spacing: "4dp"
+
+                EditorSwitchItem:
+                    text: "Preserve files on exit"
+                    secondary_text: "Saves the state of your files when you close the application and reopens them when you return"
+                    switch_active: False 
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Word wrap"
+                    switch_active: True
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Tab inserts spaces"
+                    switch_active: False
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Allow keyboard suggestions"
+                    switch_active: False
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Autocomplete quotes/braces"
+                    switch_active: True
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Volume navigation"
+                    switch_active: True
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                EditorSwitchItem:
+                    text: "Button bar"
+                    switch_active: True
+                    on_switch_active: root.on_switch_active(self.text, self.switch_active)
+
+                MDDivider:
+                    margin_vertical: "12dp"
+                    color: hex_color("#333333")
+
+                EditorTextItem:
+                    text: "Bar buttons list"
+                    secondary_text: "Insert buttons separated by space"
+                    on_release: root.on_item_click(self.text)
+
+                EditorTextItem:
+                    text: "Tab length"
+                    secondary_text: "4 spaces"
+                    on_release: root.on_item_click(self)
+
+
+# --- FALLBACK TEMPLATES OHNE SPECIAL SLOTS ---
+
+<EditorSwitchItem@MDListItem>:
+    text: ""
+    secondary_text: ""
+    switch_active: False 
+    ripple_effect: False
+    focus_color: 0, 0, 0, 0 
+    on_release: pass 
+    theme_bg_color: "Custom"
+    md_bg_color: (1, 0, 0 , 0)
+    
+
+    MDListItemHeadlineText:
+        text: root.text
+        theme_text_color: "Custom"
+        text_color: hex_color("#222222ff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")
+
+    MDListItemSupportingText:
+        text: root.secondary_text
+        theme_text_color: "Custom"
+        text_color: hex_color("#222222ff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")
+
+    # Wir lassen den Slot-Namen weg und nutzen direkt das MDSwitch.
+    # In der aktuellen KivyMD 2.0 Version erkennt MDListItem 
+    # MDSwitch oft automatisch als Trailing-Element.
+    MDSwitch:
+        active: root.switch_active
+        theme_active_color: "Custom"
+        active_color: hex_color("#e9c46a")
+        # Positionierung manuell sicherstellen
+        pos_hint: {"center_y": .5}
+        on_active: root.switch_active = self.active
+
+
+<EditorTextItem@MDListItem>:
+    text: ""
+    secondary_text: ""
+    ripple_effect: True
+    theme_bg_color: "Custom"
+    md_bg_color: (1, 0, 0 , 0)
+
+    MDListItemHeadlineText:
+        text: root.text
+        theme_text_color: "Custom"
+        text_color: hex_color("#222222ff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")
+
+    MDListItemSupportingText:
+        text: root.secondary_text
+        theme_text_color: "Custom"
+        text_color: hex_color("#222222ff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")

@@ -1,0 +1,12 @@
+[INFO   ] Logger: Record log in /storage/emulated/0/Documents/projekte/login_v8/service/.kivy/logs/kivy_26-06-11_25.txt
+[INFO   ] Kivy: v2.3.1
+[INFO   ] Kivy: Installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivy/__init__.py"
+[INFO   ] Python: v3.13.13 (main, May 12 2026, 00:20:28) [GCC 11.4.0]
+[INFO   ] Python: Interpreter at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/bin/python3"
+[INFO   ] Logger: Purge log fired. Processing...
+[INFO   ] Logger: Purge finished!
+[WARNING] stderr: Traceback (most recent call last):
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/service/main2.py", line 25, in <module>
+[WARNING] stderr:     Window.softinput_mode = "below_target"
+[WARNING] stderr:     ^^^^^^
+[WARNING] stderr: NameError: name 'Window' is not defined

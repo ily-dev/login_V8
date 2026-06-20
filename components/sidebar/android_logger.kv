@@ -1,0 +1,26 @@
+
+<LoggerViewWidget>:
+    orientation: "vertical"
+    padding: "12dp"
+    spacing: "8dp"
+    md_bg_color: self.theme_cls.surfaceContainerLowestColor # KivyMD 2.0 M3 Style
+
+    MDLabel:
+        text: "Python Async Logger Aktiv"
+        font_style: "Title"
+        role: "medium"
+        adaptive_height: True
+        textColor: self.theme_cls.primaryColor
+
+    ScrollView:
+        do_scroll_x: False
+        do_scroll_y: True
+
+        MDLabel:
+            id: log_text
+            text: "Warte auf Log-Daten...\n"
+            font_style: "Body"
+            role: "small"
+            adaptive_height: True
+            halign: "left"
+            

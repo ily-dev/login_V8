@@ -1,0 +1,58 @@
+<System>:
+    name: "system"
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        TopSelect:
+        	title: "System"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        MDScrollView:
+            MDList:
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Enable autocomplete"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Additional pylint arguments"
+                    MDListItemSupportingText:
+                        text: "Linter arguments (restart required)"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Use double back to quit"
+                    MDListItemSupportingText:
+                        text: "Use double click back key to close GUI programs"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Disable build isolation in pip"
+                    MDListItemSupportingText:
+                        text: "May help if libraries refuse to install due to build dependencies."
+                    MDSwitch:
+                        active: False
+
+                # Sektions-Überschrift
+                MDListItem:
+                    theme_bg_color: "Custom"
+                    md_bg_color: 0, 0, 0, 0 
+                    MDListItemHeadlineText:
+                        text: "Additional permissions"
+                        theme_text_color: "Primary"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Interpreter name"
+                    MDListItemSupportingText:
+                        text: "Which program to run when Interpreter menu item is selected"
+                
+                # ... (weitere Elemente analog dazu)

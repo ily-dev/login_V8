@@ -1,0 +1,63 @@
+
+# Statusbar (1/6, 4/6, 1/6)
+<Status>:
+    name: "statusbar"
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: "32dp"
+    theme_bg_color: "Custom"
+    md_bg_color: self.theme_cls.primaryColor
+
+    # Teil 1 (1/6)
+    MDBoxLayout:
+        size_hint_x: 1/6
+        MDLabel:
+            text: "V"+app.version
+            font_style: "Label"
+            role: "small"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: self.theme_cls.backgroundColor
+
+    # Teil 2 (4/6)
+    MDBoxLayout:
+        id: status_bereit
+        size_hint_x: 4/6
+        MDLabel:
+            id: my_status
+            text: "System bereit..."
+            font_style: "Label"
+            role: "small"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: self.theme_cls.backgroundColor
+
+    # Teil 3 (1/6)
+    MDBoxLayout:
+        size_hint_x: 1/6
+        spacing: "6dp"
+        padding: "6dp"
+
+        MDWidget:
+            canvas:
+                Color:
+                    rgba: 0.1, 0.8, 0.1, 1
+                Ellipse:
+                    pos: self.pos
+                    size: self.height, self.height
+
+        MDWidget:
+            canvas:
+                Color:
+                    rgba: 1, 0.8, 0, 1
+                Ellipse:
+                    pos: self.pos
+                    size: self.height, self.height
+
+        MDWidget:
+            canvas:
+                Color:
+                    rgba: 1, 0.2, 0.2, 1
+                Ellipse:
+                    pos: self.pos
+                    size: self.height, self.height

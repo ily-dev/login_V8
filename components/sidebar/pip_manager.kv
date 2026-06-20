@@ -1,0 +1,495 @@
+<MDList>:
+	padding: [0, 0, 0, 0]  # [links, oben, rechts, unten]
+	
+<PipButton@MDButton>:
+    style: "text"
+    size_hint_y: None
+    height: "56dp"
+    #theme_line_color: "Custom"
+    indicator_color :  [1, 0, 0, 0 ] 
+    theme_bg_color: "Custom"
+    md_bg_color: self.theme_cls.primaryColor
+    theme_text_color: "Custom"
+    text_color: self.theme_cls.backgroundColor
+    canvas.after:
+        Color:
+            rgba: self.indicator_color
+        Rectangle:
+            # Die Linie ist 80% der Buttonbreite und 4dp vom Boden entfernt
+            pos: (self.x + self.width * 0.1, self.y + dp(4))
+            size: (self.width * 0.8,  dp(3))
+    MDButtonText:
+        theme_text_color: "Custom"
+        text_color: root.text_color
+        
+
+<DividedItem@MDBoxLayout>:
+    orientation: "vertical"
+    adaptive_height: True
+    # Eigenschaft, um den Text von außen zu setzen
+    text: ""
+
+    MDListItem:
+        # Hier kannst du die Klick-Eigenschaften festlegen
+        MDListItemHeadlineText:
+            text: root.text
+            
+    MDDivider:
+        size_hint_x: .8
+        pos_hint: {"center_x": .5}
+
+
+<PipManager>:
+    carousel: carousel
+    orientation: 'vertical'
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarTitle:
+                text: "Pip Manager 2.0"
+
+        # Tab-Leiste (Buttons)
+        MDBoxLayout:
+            size_hint_y: None
+            height: "56dp"
+            md_bg_color: self.theme_cls.surfaceContainerColor
+            
+            ScrollView:
+                do_scroll_y: False
+                bar_width: 0
+                MDBoxLayout:
+                    adaptive_width: True
+                    spacing: "8dp"
+                    padding: ["12dp", "4dp"]
+
+                    MDButton:
+                        id: btn_libs
+                        style: "text"
+                        on_release: carousel.index = 0
+                        MDButtonText:
+                            text: "LIBRARIES"
+                    
+                    MDButton:
+                        id: btn_search
+                        style: "text"
+                        on_release: carousel.index = 1
+                        MDButtonText:
+                            text: "SEARCH"
+                    
+                    MDButton:
+                        id: btn_install
+                        style: "text"
+                        on_release: carousel.index = 2
+                        MDButtonText:
+                            text: "INSTALL"
+                    
+                    MDButton:
+                        id: btn_quick
+                        style: "text"
+                        on_release: carousel.index = 3
+                        MDButtonText:
+                            text: "QUICK"
+
+        MDDivider:
+
+        Carousel:
+            id: carousel
+            direction: 'right'
+            loop: False
+            # Bindet das Wischen an die Python-Logik
+            on_index: root.on_carousel_index(self, self.index)
+            
+            # Slide 1
+            MDBoxLayout:
+                orientation: 'vertical'
+                ScrollView:
+                    MDList:
+                        MDListItem:
+                            MDListItemHeadlineText:
+                            	text: "android (1.0)"
+                        MDListItem:
+                            MDListItemHeadlineText:
+                            	text: "kivymd (2.0.1.dev0)"
+
+            # Slide 2
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                spacing: "12dp"
+                MDTextField:
+                    id: search_input
+                    mode: "outlined"
+                    MDTextFieldHintText: 
+                    	text: "searching..."
+                MDButton:
+                    style: "filled"
+                    on_release: root.search_library()
+                    MDButtonText: 
+                    	text: "SEARCH"
+                Widget:
+
+            # Slide 3
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                spacing: "12dp"
+                MDTextField:
+                    id: install_input
+                    mode: "outlined"
+                    MDTextFieldHintText: 
+                    	text: "Package name"
+                MDButton:
+                    style: "filled"
+                    on_release: root.install_library()
+                    MDButtonText: 
+                    	text: "INSTALL"
+                Widget:
+
+            # Slide 4
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                MDLabel:
+                    text: "Quick Actions"
+                    style: "title-medium"
+                MDListItem:
+                    MDListItemHeadlineText: 
+                    	text: "tensorflow"
+                    MDButton:
+                        style: "tonal"
+                        MDButtonText: 
+                        	text: "PREMIUM"
+                Widget:
+
+
+<PipManager2>:
+    carousel: carousel
+    orientation: 'vertical'
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarTitle:
+                text: "Pip Manager 2.0"
+
+        # Tab-Leiste mit ScrollView
+        MDBoxLayout:
+            size_hint_y: None
+            height: "56dp"
+            md_bg_color: self.theme_cls.surfaceContainerColor
+            
+            ScrollView:
+                id: nav_scroll
+                do_scroll_y: False
+                bar_width: 0
+                MDBoxLayout:
+                    adaptive_width: True
+                    spacing: "12dp"
+                    padding: ["16dp", "4dp"]
+
+                    MDButton:
+                        id: btn_0
+                        style: "text"
+                        on_release: carousel.index = 0
+                        MDButtonText:
+                            text: "LIBRARIES"
+                    
+                    MDButton:
+                        id: btn_1
+                        style: "text"
+                        on_release: carousel.index = 1
+                        MDButtonText:
+                            text: "SEARCH"
+                    
+                    MDButton:
+                        id: btn_2
+                        style: "text"
+                        on_release: carousel.index = 2
+                        MDButtonText:
+                            text: "INSTALL"
+                    
+                    MDButton:
+                        id: btn_3
+                        style: "text"
+                        on_release: carousel.index = 3
+                        MDButtonText:
+                            text: "QUICK"
+
+                    MDButton:
+                        id: btn_4
+                        style: "text"
+                        on_release: carousel.index = 4
+                        MDButtonText:
+                            text: "UPDATES"
+
+                    MDButton:
+                        id: btn_5
+                        style: "text"
+                        on_release: carousel.index = 5
+                        MDButtonText:
+                            text: "PREMIUM"
+
+                    MDButton:
+                        id: btn_6
+                        style: "text"
+                        on_release: carousel.index = 6
+                        MDButtonText:
+                            text: "SETTINGS"
+
+                    MDButton:
+                        id: btn_7
+                        style: "text"
+                        on_release: carousel.index = 7
+                        MDButtonText:
+                            text: "ABOUT"
+
+        MDDivider:
+
+        Carousel:
+            id: carousel
+            direction: 'right'
+            on_index: root.on_carousel_index(self, self.index)
+            
+            # 8 Slides (Platzhalter)
+            MDLabel:
+                text: "Slide 1: Libraries"
+                halign: "center"
+            MDLabel:
+                text: "Slide 2: Search"
+                halign: "center"
+            MDLabel:
+                text: "Slide 3: Install"
+                halign: "center"
+            MDLabel:
+                text: "Slide 4: Quick"
+                halign: "center"
+            MDLabel:
+                text: "Slide 5: Updates"
+                halign: "center"
+            MDLabel:
+                text: "Slide 6: Premium"
+                halign: "center"
+            MDLabel:
+                text: "Slide 7: Settings"
+                halign: "center"
+            MDLabel:
+                text: "Slide 8: About"
+                halign: "center"
+
+
+<PipManager3>:
+    carousel: carousel
+    name: "pip_manager_screen3"
+    orientation: 'vertical'
+    
+
+    MDBoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            type: "small"
+            theme_bg_color: "Custom"
+            md_bg_color: self.theme_cls.primaryColor
+            
+            MDTopAppBarTitle:
+                text:  root.name
+
+        MDBoxLayout:
+            size_hint_y: None
+            height: "58dp"
+            md_bg_color: self.theme_cls.primaryColor
+
+            ScrollView:
+                id: nav_scroll
+                do_scroll_y: False
+                bar_width: 0
+                
+                MDBoxLayout:
+                    id: tab_container
+                    adaptive_width: True
+                    spacing: "4dp"
+                    padding: ["12dp", 0]
+
+                    PipButton:
+                        id: btn_0
+                        on_release: carousel.index = 0
+                        MDButtonText:
+                            text: "LIBRARIES"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+                    PipButton:
+                        id: btn_1
+                        on_release: carousel.index = 1
+                        MDButtonText:
+                            text: "SEARCH"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+                    PipButton:
+                        id: btn_2
+                        on_release: carousel.index = 2
+                        MDButtonText:
+                            text: "INSTALL"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+                    PipButton:
+                        id: btn_3
+                        on_release: carousel.index = 3
+                        MDButtonText:
+                            text: "QUICK"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+                    PipButton:
+                        id: btn_4
+                        on_release: carousel.index = 4
+                        MDButtonText:
+                            text: "UPDATES"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+                    PipButton:
+                        id: btn_5
+                        on_release: carousel.index = 5
+                        MDButtonText:
+                            text: "SETTINGS"
+                            pos_hint: {"center_x": .5, "center_y": .5}
+
+        MDDivider:
+
+        Carousel:
+            id: carousel
+            name: "was ist los"
+            direction: 'right'
+            on_index: root.on_carousel_index(self, self.index)
+            
+           # Slide 1
+            MDBoxLayout:
+                orientation: 'vertical'
+                md_bg_color: self.theme_cls.backgroundColor
+                
+			    # Der Lade-Spinner
+			    MDCircularProgressIndicator:
+			        id: loading_spinner
+			        size_hint: None, None
+			        size: "48dp", "48dp"
+			        pos_hint: {'center_x': .5, 'center_y': .5}
+			        active: True # Standardmäßig aus
+			        opacity: 1      # Unsichtbar
+			
+                
+                ScrollView:
+                    bar_width: 0
+                    
+                    MDList:
+                        id: container
+                        adaptive_height: True 
+                        padding: ["20dp", 0, "20dp", 0] # [links, oben, rechts, unten]
+                        	
+                        	
+            # Slide 2
+            MDBoxLayout:
+			    orientation: 'vertical'
+			    padding: "12dp"
+			    spacing: "12dp"
+			
+			    MDTextField:
+			        id: search_input
+			        hint_text: "Paketname auf PyPI suchen..."
+			        mode: "outlined"
+			        on_text_validate: root.search_library() # Suche startet bei Enter
+			        MDTextFieldHintText: 
+                    	text: "searching..."
+			
+			    MDButton:
+			        style: "filled"
+			        pos_hint: {"center_x": .5}
+			        on_release: root.search_library()
+			        MDButtonText:
+			            text: "AUF PYPI SUCHEN"
+
+			    ScrollView:
+			        #do_scroll_x: False
+			        bar_width: 0
+			        
+			        MDList:
+			            id: search_container
+			            adaptive_height: True 
+                        padding: ["0dp", 0, "0dp", 0] # [links, oben, rechts, unten]
+                        
+			            # Hier fügt Python die MDListItems dynamisch ein
+                
+            # Slide 3
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                spacing: "12dp"
+                MDTextField:
+                    id: install_input
+                    mode: "outlined"
+                    MDTextFieldHintText: 
+                    	text: "Package name"
+                MDButton:
+                    style: "filled"
+                    on_release: root.install_library()
+                    MDButtonText: 
+                    	text: "INSTALL"
+                Widget:
+
+            # Slide 4
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                MDLabel:
+                    text: "Quick Actions"
+                    style: "title-medium"
+                MDListItem:
+                    MDListItemHeadlineText: 
+                    	text: "tensorflow"
+                    MDButton:
+                        style: "tonal"
+                        MDButtonText: 
+                        	text: "PREMIUM"
+                Widget:
+ 
+             # Slide 5
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                MDLabel:
+                    text: "UPDATES"
+                    style: "title-medium"
+                MDListItem:
+                	MDListItemHeadlineText: 
+                    	text: "leer"
+                Widget:
+                	
+ 
+              # Slide 6
+            MDBoxLayout:
+                orientation: 'vertical'
+                padding: "16dp"
+                MDLabel:
+                    text: "SETTINGS "
+                    style: "title-medium"
+                MDListItem:
+                	MDListItemHeadlineText: 
+                    	text: "leer"
+                Widget:
+
+# ssh_client.kv
+<SSHClientWrapper>:
+    # Dummy-Widget - unsichtbar
+    size: 0, 0
+    opacity: 0
+    
+    # Properties können hier überschrieben werden
+    # host: 'localhost'
+    # port: 2222
+    # username: 'myuser'
+    # password: 'mypass'
+    

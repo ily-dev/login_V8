@@ -1,0 +1,47 @@
+<Appearance>:
+    name: "appearance"
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+    
+    	TopSelect:
+        	title: "Appearance"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        MDScrollView:
+            MDList:
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Dark theme"
+                    MDListItemSupportingText:
+                        text: "If unset system default theme is used"
+                    MDSwitch:
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Font"
+                    MDListItemSupportingText:
+                        text: "Default"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Font size"
+                    MDListItemSupportingText:
+                        text: "16"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Editor theme"
+                    MDListItemSupportingText:
+                        text: "Dark"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Editor theme (dark)"
+                    MDListItemSupportingText:
+                        text: "Obsidian"

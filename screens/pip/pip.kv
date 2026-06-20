@@ -1,0 +1,30 @@
+<PipScreen>:
+    name: "pip_screen"
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDTopAppBar:
+            type: "small"
+            MDTopAppBarTitle:
+                text: "Terminal"
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "view-carousel"
+                    on_release: root.manager.current = "Carousel"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: "10dp"
+            spacing: "10dp"
+            MDTextField:
+                id: package_input
+                mode: "outlined"
+            MDButton:
+                style: "filled"
+                on_release: root.start_install()
+                MDButtonText:
+                    text: "Run"
+            ScrollView:
+                MDLabel:
+                    id: log
+                    text: "Bereit...\n"
+                    size_hint_y: None
+                    height: self.texture_size[1]

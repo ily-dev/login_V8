@@ -1,0 +1,38 @@
+<About_Legal>:
+    name: "about_legal"
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        # 1. modul TopTool
+        TopSelect:
+        	title: "'About & Legal"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        MDScrollView:
+            MDList:
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Allow data collection"
+                    MDListItemSupportingText:
+                        text: "Controls both ad tailoring and crash reports & analytics collection"
+                    MDSwitch
+                        active: True
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Version"
+                    MDListItemSupportingText:
+                        text: "8.3_arm64"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Subscription manage"
+
+                MDListItem:
+                    MDListItemHeadlineText:
+                        text: "Open Source Licenses"

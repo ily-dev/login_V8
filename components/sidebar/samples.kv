@@ -1,0 +1,114 @@
+#:import hex_color kivy.utils.get_color_from_hex
+#<MDListItem>:
+#	theme_bg_color: "Custom"
+#	md_bg_color: hex_color("#3e3e3e")
+#	text_color: hex_color("#FF3e3e")
+
+                
+
+<SamplesScreen>:
+    name: "samples_screen"
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDScrollView:
+            do_scroll_x: False
+            # Scrollbalken unsichtbar machen
+            bar_width: 0
+            
+            MDList:
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    
+                    MDListItemHeadlineText:
+                        text: "Basics"
+                    MDListItemSupportingText:
+                        text: "Examples that show the basic features of Python"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Nunpy"
+                    MDListItemSupportingText:
+                        text: "Examples of nunpy scientific library"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Matplotlibb"
+                    MDListItemSupportingText:
+                        text: "Examples that show usage of Matplotlib plotting libraries"
+                        
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Kivy"
+                    MDListItemSupportingText:
+                        text: "Examples that show usage of Kivy Gui Library"
+
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "PySide6 + QtPy"
+                    MDListItemSupportingText:
+                        text: "Examples that show usage of Qt6 GUI library"
+                        
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Scikit-learn"
+                    MDListItemSupportingText:
+                        text: "Examples of scikit learn machine learning library"
+                  
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Tkinter"
+                    MDListItemSupportingText:
+                        text: "Examples that show usage of Tkinter GUI library"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "PyGame"
+                    MDListItemSupportingText:
+                        text: "Examples that show usage of pygame GUI library"
+                
+                MDListItem:
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Tensor Flow"
+                    MDListItemSupportingText:
+                        text: "These examples require premium only libraries"
+                
+                MDListItem:
+                    disabled: True
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "Input Method"
+                    MDListItemSupportingText:
+                        text: "Choose input method for soft keyboard"
+                
+                MDListItem:
+                    disabled: True
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "OpenCV"
+                    MDListItemSupportingText:
+                        text: "Choose input method for soft keyboard"
+                        
+                MDListItem:
+                    disabled: True
+                    on_release: root.on_item_click(self)
+                    MDListItemHeadlineText:
+                        text: "PyTorch"
+                    MDListItemSupportingText:
+                        text: "Choose input method for soft keyboard"
+                
+        # 3. DER SPACER (Wichtig!)
+        # Dieses Widget drückt alles nach oben, falls die Liste kurz ist
+        Widget:
+            size_hint_y: None
+            height: "0dp" # Oder weglassen, wenn die Liste den Rest füllen soll

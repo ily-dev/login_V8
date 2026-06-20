@@ -1,0 +1,65 @@
+<SettingScreen>:
+    name: "setting_screen"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: app.theme_cls.backgroundColor
+
+        # 1. modul TopTool
+        TopSelect:
+        	title: "Settings"
+        	side: "left"
+        	icon: "arrow-left"  # arrow-left    arrow-right, menu 
+        	on_action: root.go_back("test")
+        	#app.root.ids.nav_drawer.set_state("open")
+
+        # 2. SCROLLBEREICH (Nimmt den restlichen Platz ein)
+        MDScrollView:
+            do_scroll_x: False
+
+            MDList:
+                MDListItem:
+                    text: "Editor"
+                    on_release: root.on_item_click(self)
+                    MDListItemLeadingIcon:
+                        icon: "pencil-outline"
+                    MDListItemHeadlineText:
+                        text: "Editor"
+
+                MDListItem:
+                    text: "Appearance"
+                    on_release: root.on_item_click(self)
+                    MDListItemLeadingIcon:
+                        icon: "palette-outline"
+                    MDListItemHeadlineText:
+                        text: "Appearance"
+
+                MDListItem:
+                    text: "System"
+                    on_release: root.on_item_click(self)
+                    MDListItemLeadingIcon:
+                        icon: "wrench-outline"
+                    MDListItemHeadlineText:
+                        text: "System"
+
+                MDListItem:
+                    text: "Code_analysis"
+                    on_release: root.on_item_click(self)
+                    MDListItemLeadingIcon:
+                        icon: "shield-search"
+                    MDListItemHeadlineText:
+                        text: "Code_analysis"
+
+                MDListItem:
+                    text: "About_Legal"
+                    on_release: root.on_item_click(self)
+                    MDListItemLeadingIcon:
+                        icon: "information-outline"
+                    MDListItemHeadlineText:
+                        text: "About_Legal"
+
+        # 3. DER SPACER (Wichtig!)
+        # Dieses Widget drückt alles nach oben, falls die Liste kurz ist
+        Widget:
+            size_hint_y: None
+            height: "0dp" # Oder weglassen, wenn die Liste den Rest füllen soll

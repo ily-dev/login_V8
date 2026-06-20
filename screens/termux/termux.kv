@@ -1,0 +1,74 @@
+<TermuxScreen>:
+    name: "termux"
+    
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "2dp"
+        spacing: "2dp"
+        
+        # Button-Leiste
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: "50dp"
+            padding: "2dp"
+            spacing: "2dp"
+            
+            MDButton:
+                padding: "2dp"
+                on_release: root.start_terminal()
+                MDButtonText:
+                    text: "Start"
+                    
+            
+            MDButton:
+                padding: "2dp"
+                on_release: root.connect_terminal()
+                MDButtonText:
+                    text: "con"
+                    
+            
+            MDButton:
+                padding: "2dp"
+                on_release: root.execute_command("ps -A")
+                MDButtonText:
+                    text: "ps"
+                    
+                    
+            MDButton:
+                padding: "2dp"
+                on_release: root.create_new_session()
+                MDButtonText:
+                    text: "create"
+                    
+            MDButton:
+                padding: "2dp"
+                on_release: root.clear()
+                MDButtonText:
+                    text: "Clear"
+                    
+            MDButton:
+                on_release: root.stop_terminal()
+                MDButtonText:
+                    text: "Beenden"
+                    
+        # Eingabezeile für Befehle
+        MDTextField:
+            id: command_input
+            font_size: "18sp" 
+            mode: "outlined"
+            hint_text: "Benutzername"
+            size_hint_y: None
+            #height: "30dp"
+            on_text_validate: root.execute_command(self.text)
+            
+            MDTextFieldLeadingIcon:
+	            icon: "account"
+	        MDTextFieldHintText:
+	            text: "Befehl eingeben..."
+
+        # WICHTIG: Container mit dieser ID!
+        MDBoxLayout:
+            id: terminal_container
+            size_hint: (1, 1)
+            md_bg_color: 0, 0, 0, 1

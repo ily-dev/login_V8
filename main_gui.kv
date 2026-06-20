@@ -1,0 +1,97 @@
+<MainStructureScreen>:
+    # ★ 1. Screen transparent machen
+    theme_bg_color: "Custom"
+    md_bg_color: 0, 0, 0, 0.5  # ★ TRANSPARENT!
+    
+    # ★ 2. Hintergrundbild im Screen
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1  # Weiß für das Bild
+        Rectangle:
+            source: 'background.jpg'  # Dein Hintergrundbild
+            size: self.size
+            pos: self.pos
+    
+    # ★ 3. BoxLayout mit halbtransparentem Hintergrund
+    MDBoxLayout:
+        orientation: "vertical"
+        size_hint_y: 1
+        
+        # ★ BoxLayout-Hintergrund transparent
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.1, 0.1, 1.0# 30% deckend (dunkler Schleier)
+            RoundedRectangle:
+                size: self.size
+                pos: self.pos
+                radius: [0, 0, 0, 0]
+        
+        # 2. Deine FESTE TOPAPPBAR
+        TopTool:
+            id: shared_top_bar
+            title_text: "Mein App Projekt" 
+            height: "50dp"
+            # TopTool muss transparent sein (in TopTool.kv setzen)
+        
+        # 3. DER DYNAMISCHE BEREICH (SCREENMANAGER)
+        MDScreenManager:
+            id: screen_manager
+            on_current: app.on_screen_switch(self.current)
+            
+            # ★ SSHTerminalScreen transparent
+            SSHTerminalScreen:
+                name: "ssh_terminal"
+                md_bg_color: 0, 0, 0, 0  # ★ VOLLTRANSPARENT!
+            
+            TermuxScreen:
+                name: "termux"
+            LoginScreen:
+                name: "login"
+            PipScreen:
+                name: "pip"
+            ShowcaseScreen:
+                name: "showcase"
+            SettingScreen:
+                name: "setting_screen"
+            Editor:
+                name: "editor"
+            About_Legal:
+                name: "about_legal"
+            Appearance:
+                name: "appearance"
+            Code_Analysis:
+                name: "code_analysis"
+            System:
+                name: "system"
+            LoginScreen2:
+                name: "login2"
+            Terminal_SettingScreen:
+                name: "terminal_setting_screen"
+            SamplesScreen:
+                name: "samples_screen"
+            PipManager3:
+                name: "pip_manager_screen3"
+        
+        # Deine FESTE STATUSBAR (ganz oben, außerhalb des NavLayouts)
+        Status:
+            id: shared_status_bar
+            size_hint_y: None
+            height: "30dp"
+
+# 3. Jetzt kommt das NavigationLayout für den Content-Bereich
+MDNavigationLayout:
+    id: nav_layout
+    size_hint_y: 1
+    
+    # DAS HAUPTFENSTER (Muss ein Widget sein, das als Content zählt)
+    MDScreenManager: 
+        id: main_content_sm
+        
+        # HIER: Dein neuer "Wrapper"-Screen
+        MainStructureScreen:
+            name: "main_content"
+            
+    # Die Sidebar (Drawer)
+    CustomSidebar:
+        id: nav_drawer
+        size_hint_y: 1

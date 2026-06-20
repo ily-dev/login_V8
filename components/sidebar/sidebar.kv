@@ -1,0 +1,225 @@
+#:import hex_color kivy.utils.get_color_from_hex
+
+# --- DYNAMISCHE WIDGET-VORLAGEN (Am Ende der Datei) ---
+
+<SidebarLabel@MDLabel>:
+    size_hint_y: None
+    height: "32dp"
+    font_style: "Label"
+    role: "large"
+    theme_text_color: "Secondary"
+    padding: ["12dp", 0, 0, 0]
+
+<SidebarItem@MDButton>:
+    text: ""  # WICHTIG: Die Property definieren!
+    icon: ""  # WICHTIG: Die Property definieren!
+    style: "text"
+    size_hint_x: 1
+    height: "48dp"
+    theme_bg_color: "Custom"
+    md_bg_color: 1, 1, 1, 0
+    
+    MDButtonIcon:
+        icon: root.icon
+        theme_icon_color: "Custom"
+        icon_color: hex_color("#eeeeeeff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")
+
+        
+    MDButtonText:
+        text: root.text
+        theme_text_color: "Custom"
+        text_color: hex_color("#eeeeeeff") if app.theme_cls.theme_style == "Light" else hex_color("#ffffffff")
+
+        pos_hint: {"center_y": .5}
+
+
+<SidebarItem2@MDButton>:
+    text: ""  # <--- HIER: Diese Zeile fehlte
+    icon: ""  # <--- HIER: Diese Zeile fehlte
+    
+    style: "text"
+    size_hint_x: 1        # Button nimmt volle Breite des Containers ein
+    height: "48dp"
+    size_hint_y: None     # Feste Höhe für Listen-Items
+    # --- WICHTIG: Diese beiden Zeilen fixen die Breite ---
+    width: self.parent.width if self.parent else "300dp"
+    theme_width: "Custom" 
+    # ----------------------------------------------------
+    
+    
+    theme_bg_color: "Custom"
+    md_bg_color: 0, 0, 0, 0 # Transparent, damit der Ripple-Effekt sichtbar ist
+    radius: 0             # Optional: macht die Klick-Fläche eckig (passend zur Leiste)
+
+    # Das sorgt dafür, dass Icon und Text linksbündig stehen, 
+    # während der Button selbst die volle Breite füllt.
+    MDButtonIcon:
+        icon: root.icon
+        theme_icon_color: "Custom"
+        icon_color: hex_color("#eeeeee")
+        x: "12dp" # Kleiner Abstand vom linken Rand
+
+    MDButtonText:
+        text: root.text
+        theme_text_color: "Custom"
+        text_color: hex_color("#eeeeee")
+        # Hier kein pos_hint center_x verwenden, damit es links bleibt
+
+
+<CustomSidebar>:
+    id: nav_drawer
+    radius: 0
+    width: "300dp"
+    # Zeit in Sekunden, die die Sidebar zum Schließen braucht
+    closing_time: 2.0
+    
+    # Zeit in Sekunden zum Öffnen (optional auch langsamer)
+    opening_time: 1.0
+    
+    theme_bg_color: "Custom"
+    md_bg_color: hex_color("#2e2e2e") if app.theme_cls.theme_style == "Light" else hex_color("#2e2e2e")
+
+    MDBoxLayout:
+        orientation: "vertical"
+
+        # HEADER: Blaues Feld mit Dateiname und Logo
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "120dp"
+            padding: "16dp"
+            md_bg_color: self.theme_cls.primaryColor
+
+
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: "4dp"
+                
+                MDLabel:
+                    text: "main.py"
+                    font_style: "Title"
+                    role: "medium"
+                    theme_text_color: "Custom"
+                    text_color: self.theme_cls.backgroundColor
+
+                    adaptive_height: True
+
+                MDLabel:
+                    text: "Line: 24/46\nLine offset: 42"
+                    font_style: "Label"
+                    role: "small"
+                    theme_text_color: "Custom"
+                    text_color: self.theme_cls.backgroundColor
+
+            # Das Logo-Icon rechts oben im Header
+            MDIcon:
+                icon: "language-python"
+                theme_icon_color: "Custom"
+                icon_color: hex_color("#eeee5f") if app.theme_cls.theme_style == "Light" else hex_color("#444444")
+                
+                font_size: "48sp"
+                pos_hint: {"top": 1}
+
+        # SCROLL-LISTE
+        MDScrollView:
+            # Scrollbalken unsichtbar machen
+            bar_width: 0
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                padding: "8dp"
+                spacing: "2dp"
+
+                # Sektion: Premium
+                SidebarLabel:
+                    text: "Premium"
+                
+                SidebarItem2:
+                    text: "Get premium"
+                    icon: "lock-outline"
+                    on_release: root.on_item_click(self)
+
+                MDDivider:
+                    margin_vertical: "8dp"
+
+                # Sektion: Run
+                SidebarLabel:
+                    text: "Run"
+
+                SidebarItem2:
+                    text: "Interpreter"
+                    icon: "play-circle-outline"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Terminal"
+                    icon: "console"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Graphical program output"
+                    icon: "bug-outline"
+                    on_release: root.on_item_click(self)
+
+                MDDivider:
+                    margin_vertical: "8dp"
+
+                # Weitere Tools aus dem Screenshot
+                SidebarItem2:
+                    text: "Pip"
+                    icon: "package-variant"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Share"
+                    icon: "share-variant-outline"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Pastebin"
+                    icon: "publish"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Samples"
+                    icon: "school-outline"
+                    on_release: root.on_item_click(self)
+
+                # Spezieller Punkt: AI IDE mit AD Label
+                MDBoxLayout:
+                    size_hint_y: None
+                    height: "48dp"
+                    SidebarItem2:
+                        text: "Get AI powered IDE"
+                        icon: "briefcase-outline"
+                    MDLabel:
+                        text: "AD"
+                        theme_text_color: "Secondary"
+                        font_style: "Label"
+                        role: "small"
+                        adaptive_width: True
+                        padding_x: "10dp"
+
+                MDDivider:
+                    margin_vertical: "8dp"
+
+                # Sektion: Settings
+                SidebarLabel:
+                    text: "Settings"
+
+                SidebarItem2:
+                    text: "Settings"
+                    icon: "cog-outline"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Terminal_settings"
+                    icon: "console-network-outline"
+                    on_release: root.on_item_click(self)
+
+                SidebarItem2:
+                    text: "Privacy policy"
+                    icon: "shield-check-outline"
+                    on_release: root.on_item_click(self)
+
+
