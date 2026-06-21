@@ -1,0 +1,114 @@
+[INFO   ] Logger: Record log in /storage/emulated/0/Documents/projekte/login_v8/.kivy/logs/kivy_26-06-21_1.txt
+[INFO   ] Kivy: v2.3.1
+[INFO   ] Kivy: Installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivy/__init__.py"
+[INFO   ] Python: v3.13.13 (main, May 12 2026, 00:20:28) [GCC 11.4.0]
+[INFO   ] Python: Interpreter at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/bin/python3"
+[INFO   ] Logger: Purge log fired. Processing...
+[INFO   ] Logger: Purge finished!
+[INFO   ] Factory: 195 symbols loaded
+[INFO   ] Image: Providers: img_tex, img_dds, img_sdl2, img_pil (img_ffpyplayer ignored)
+[INFO   ] Window: Provider: sdl2
+[INFO   ] GL: Using the "OpenGL ES 2" graphics system
+[INFO   ] GL: Backend used <sdl2>
+[INFO   ] GL: OpenGL version <b'OpenGL ES 3.2 v1.r26p0-01eac0.66a08f2668d757b36371f0062427ea04'>
+[INFO   ] GL: OpenGL vendor <b'ARM'>
+[INFO   ] GL: OpenGL renderer <b'Mali-G76 MC4'>
+[INFO   ] GL: OpenGL parsed version: 3, 2
+[INFO   ] GL: Texture max size <8192>
+[INFO   ] GL: Texture max units <16>
+[INFO   ] Window: auto add sdl2 input provider
+[INFO   ] Window: virtual keyboard not allowed, single mode, not docked
+[INFO   ] KivyMD: 2.0.1.dev0, git-Unknown, 2026-04-29 (installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivymd/__init__.py")
+[INFO   ] Text: Provider: sdl2
+[INFO   ] Clipboard: Provider: android
+[DEBUG  ] ❌ load jnius-ERROR:
+Traceback (most recent call last):
+  File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 82, in <module>
+    TERMINALACTIVITY = autoclass('com.rk.terminal.ui.activities.terminal.MainActivity')
+  File "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/jnius/reflect.py", line 209, in autoclass
+    c = find_javaclass(clsname)
+  File "jnius/jnius_export_func.pxi", line 22, in jnius.jnius.find_javaclass
+  File "jnius/jnius_utils.pxi", line 79, in jnius.jnius.check_exception
+jnius.jnius.JavaException: JVM exception occurred: java.lang.ClassNotFoundException: com.rk.terminal.ui.activities.terminal.MainActivity
+java.lang.ClassNotFoundException: com.rk.terminal.ui.activities.terminal.MainActivity
+	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+	org.libsdl.app.SDLMain.run(Unknown Source:78)
+	java.lang.Thread.run(Thread.java:923)
+
+[INFO   ] 📦 SYSTEM: 1 Elemente;:;UI_ELEMENTS/Elemente erfolgreich registriert.
+[INFO   ] 🔍 SCREEN-LOADER: Suche in /storage/emulated/0/Documents/projekte/login_v8/screens
+[ERROR  ] ❌ FEHLER bei SSHTerminalScreen: '(' was never closed (pip_manager.py, line 1070)
+[ERROR  ] ❌ Fehler beim Import von sshclient: '(' was never closed (pip_manager.py, line 1070)
+Traceback (most recent call last):
+  File "/storage/emulated/0/Documents/projekte/login_v8/screens/__init__.py", line 63, in load_screens
+    module = importlib.import_module(module_path)
+  File "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1395, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1023, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/storage/emulated/0/Documents/projekte/login_v8/screens/sshclient/sshclient.py", line 16, in <module>
+    from components.sidebar.pip_manager import SSHClientWrapper, get_ssh_client
+  File "/storage/emulated/0/Documents/projekte/login_v8/components/__init__.py", line 2, in <module>
+    from . import sidebar
+  File "/storage/emulated/0/Documents/projekte/login_v8/components/sidebar/__init__.py", line 7, in <module>
+    from .pip_manager import *
+  File "/storage/emulated/0/Documents/projekte/login_v8/components/sidebar/pip_manager.py", line 1070
+    	        logging.error("❌ SSH Verbindung fehlgeschlagen !!"
+    	                     ^
+SyntaxError: '(' was never closed
+
+[INFO   ] 🎨 KV geladen: sshclient.kv
+[INFO   ] ✅ PipScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: PipScreen
+[INFO   ] ✅ Klasse registriert: PipScreen
+[INFO   ] 🎨 KV geladen: pip.kv
+[INFO   ] ✅ TermuxScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TermuxScreen
+[INFO   ] ✅ Klasse registriert: TermuxScreen
+[INFO   ] 🎨 KV geladen: termux.kv
+[INFO   ] ✅ LoginScreen2 registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen2
+[INFO   ] ✅ Klasse registriert: LoginScreen2
+[INFO   ] 🎨 KV geladen: login2.kv
+[INFO   ] ✅ LoginScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen
+[INFO   ] ✅ Klasse registriert: LoginScreen
+[INFO   ] 🎨 KV geladen: login.kv
+[INFO   ] ✅ ShowcaseScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: ShowcaseScreen
+[INFO   ] ✅ Klasse registriert: ShowcaseScreen
+[INFO   ] 🎨 KV geladen: showcase.kv
+[INFO   ] ✅ HauptBereich registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: HauptBereich
+[INFO   ] ✅ Klasse registriert: HauptBereich
+[INFO   ] 🎨 KV geladen: haupt.kv
+[INFO   ] ✅ TerminalScreen registriert.
+[DEBUG  ] obj: False
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TerminalScreen
+[INFO   ] ✅ Klasse registriert: TerminalScreen
+[INFO   ] 🎨 KV geladen: terminal.kv
+[INFO   ] 📦 SCREEN-LOADER: 7 Screens registriert: ['PipScreen', 'TermuxScreen', 'LoginScreen2', 'LoginScreen', 'ShowcaseScreen', 'HauptBereich', 'TerminalScreen']
+[DEBUG  ]  ⚠️ alles importiert!!! 
+[WARNING] stderr: Traceback (most recent call last):
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 223, in <module>
+[WARNING] stderr:     from components.sidebar.pip_manager import SSHClientWrapper
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/components/__init__.py", line 2, in <module>
+[WARNING] stderr:     from . import sidebar
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/components/sidebar/__init__.py", line 7, in <module>
+[WARNING] stderr:     from .pip_manager import *
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/components/sidebar/pip_manager.py", line 1070
+[WARNING] stderr:     	        logging.error("❌ SSH Verbindung fehlgeschlagen !!"
+[WARNING] stderr:     	                     ^
+[WARNING] stderr: SyntaxError: '(' was never closed

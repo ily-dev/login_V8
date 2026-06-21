@@ -5,17 +5,13 @@ import os
 import sys
 import logging
 
-'''
-import paramiko
-import queue
-import time
-'''
 # import paramiko
 
 #ersatz fur pamiko
 import socket
 import queue
 import time
+import traceback
 
 #Import Wrapoer mit jinus
 import threading
@@ -26,11 +22,6 @@ from kivy.properties import (
     ObjectProperty,    # ← Für andere Objekte
     NumericProperty  # Port Zahl integer
 )
-
-# Nutzt die C-Bibliothek libssh2 via ssh2-python wrapper
-#from ssh2.session import Session
-#from ssh2.sftp import LIBSSH2_FXF_READ, LIBSSH2_FXF_WRITE, LIBSSH2_FXF_CREAT
-
 
 from packaging import version 
 
@@ -55,6 +46,36 @@ from kivymd.uix.dialog import (
 )
 from kivymd.uix.button import MDButton, MDButtonText
 
+
+# ★★ Projekt-Root zum Pfad hinzufügen ★★
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+# ★★ write_log importieren ★★
+try:
+    from ...main import JNIUS_AVAILABLE, LOG_FILE, PYTHONSERVICE
+except ImportError:
+    # Fallback
+    def write_log(message, level="INFO"):
+        print(f"[{level}] {message}")
+
+
+def write_log(message, level="INFO"):
+    """Schreibt eine Nachricht in die Log-Datei"""
+    try:
+        with open(LOG_FILE, "a") as f:  # "a" = append (anhängen)
+            timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            f.write(f"{timestamp} - {level}: {message}\n")
+        
+        if JNIUS_AVAILABLE:
+            PYTHONSERVICE.showLog(f"Python: {level}", message)
+    except Exception as e:
+        print(f"Log-Fehler: {e}")
+        
+
+write_log("🎾 pipmanager showlog geladen! ")    
+
 def is_pydroid():
     # Prüft, ob der Pfad zu Pydroid 
     return "ru.iiec.pydroid3" in sys.executable or "ru.iiec.pydroid3" in os.environ.get("PATH", "")
@@ -70,7 +91,6 @@ def get_ssh_client():
     if _ssh_client is None:
         _ssh_client = SSHClientWrapper()
     return _ssh_client
-    
     
 # =============================      
 #  Klasse PipManager (Version 1) - UNVERÄNDERT
@@ -523,519 +543,6 @@ class SSHClientWrapper(Widget):
         self.close()
     
 # =============================      
-#  Klasse SSHCLIENT erstatz ohne crytography
-# =============================   
-
-class SSHClient:
-    """
-    SSH Client Klasse Wrapper mit jinus 
-    """
-    
-    def __init__(self, host='localhost', port=2222, username='test', password='alpine'):
-        
-        self.javaSSHClient = autoclass("com.meinname.ssh.SSHClient")
-        self.client = self.javaSSHClient()
-        self.host = host
-        self.port = port
-        self.username = username
-        self.password = password
-        
-        self.sock = None
-        self.session = None
-        self.channel = None  # Entspricht paramiko.invoke_shell()
-        self.sftp = None
-        
-        self.is_connected = False
-        self.output_queue = queue.Queue()
-        
-    def connect(self):
-        """Baut die SSH-Verbindung auf low-level Socket-Ebene auf"""
-        try:
-            # 1. TCP Socket erstellen & verbinden
-            self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            self.sock.settimeout(10)
-            self.sock.connect((self.host, self.port))
-            
-            # 2. libssh2 Session initialisieren
-            self.session = Session()
-            self.session.handshake(self.sock)
-            
-            # 3. Authentifizierung
-            self.session.userauth_password(self.username, self.password)
-            
-            self.is_connected = True
-            print(f"✅ SSH verbunden: {self.username}@{self.host}:{self.port}")
-            return True
-        except Exception as e:
-            print(f"❌ SSH Fehler: {e}")
-            self.close()
-            return False
-    
-    def cmd(self, command, timeout=30):
-        """Führt einen Einzelbefehl aus (exec_command)"""
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung. Rufe zuerst connect() auf.")
-        
-        try:
-            # Kanal für Einzelbefehl öffnen
-            channel = self.session.open_session()
-            channel.execute(command)
-            
-            # Ausgabe lesen
-            stdout_bytes = b""
-            size, data = channel.read()
-            while size > 0:
-                stdout_bytes += data
-                size, data = channel.read()
-                
-            # Fehlerkanal lesen
-            stderr_bytes = b""
-            size, data = channel.read_stderr()
-            while size > 0:
-                stderr_bytes += data
-                size, data = channel.read_stderr()
-                
-            channel.wait_closed()
-            exit_code = channel.get_exit_status()
-            channel.close()
-            
-            return {
-                'stdout': stdout_bytes.decode('utf-8', errors='ignore'),
-                'stderr': stderr_bytes.decode('utf-8', errors='ignore'),
-                'exit_code': exit_code,
-                'success': exit_code == 0
-            }
-        except Exception as e:
-            return {
-                'stdout': '',
-                'stderr': str(e),
-                'exit_code': -1,
-                'success': False
-            }
-    
-    def cmd_write(self, command, wait_for_prompt=True, timeout=30):
-        """Sendet einen Befehl an eine dauerhaft offene Shell"""
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung. Rufe zuerst connect() auf.")
-        
-        try:
-            if not self.channel:
-                self.channel = self.session.open_session()
-                self.channel.request_pty()
-                self.channel.shell()
-                time.sleep(0.5)
-                self._clear_buffer()
-            
-            # Befehl senden
-            self.channel.write(command + '\n')
-            time.sleep(0.3)
-            
-            # Blockierungsfrei lesen
-            self.channel.set_blocking(False)
-            output = ""
-            
-            # Kurzer Loop um auf Daten zu warten
-            for _ in range(10):
-                size, data = self.channel.read()
-                if size > 0:
-                    output += data.decode('utf-8', errors='ignore')
-                else:
-                    if output: break # Wenn Daten da waren und jetzt leer ist -> fertig
-                time.sleep(0.1)
-                
-            self.channel.set_blocking(True)
-            output = self._clean_output(output, command)
-            return output
-            
-        except Exception as e:
-            return f"Fehler: {e}"
-    
-    def _clear_buffer(self):
-        """Leert den Shell-Eingabepuffer"""
-        if self.channel:
-            self.channel.set_blocking(False)
-            size, data = self.channel.read()
-            while size > 0:
-                size, data = self.channel.read()
-            self.channel.set_blocking(True)
-    
-    def _clean_output(self, output, command):
-        lines = output.split('\n')
-        cleaned = []
-        skip_cmd = True
-        for line in lines:
-            if skip_cmd and command in line:
-                skip_cmd = False
-                continue
-            if not skip_cmd:
-                cleaned.append(line)
-        return '\n'.join(cleaned).strip()
-    
-    def cmd_interactive(self, command, responses=None):
-        """Führt interaktive Befehle (z.B. sudo) auf der Shell aus"""
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung")
-        
-        if not self.channel:
-            self.channel = self.session.open_session()
-            self.channel.request_pty()
-            self.channel.shell()
-            time.sleep(0.5)
-            self._clear_buffer()
-        
-        self.channel.write(command + '\n')
-        self.channel.set_blocking(False)
-        
-        output = ""
-        start_time = time.time()
-        
-        while (time.time() - start_time) < 15: # 15s Sicherheits-Timeout
-            size, data = self.channel.read()
-            if size > 0:
-                output += data.decode('utf-8', errors='ignore')
-                
-                if responses:
-                    for prompt, answer in responses.items():
-                        if prompt.lower() in output.lower():
-                            self.channel.write(answer + '\n')
-                            # Verhindert mehrfaches Senden der gleichen Antwort
-                            responses = {k: v for k, v in responses.items() if k != prompt}
-                            break
-                            
-                if responses and all(p.lower() in output.lower() for p in responses.keys()):
-                    break
-            time.sleep(0.1)
-            
-        self.channel.set_blocking(True)
-        return output
-    
-    def cmd_async(self, command, callback=None):
-        def execute():
-            result = self.cmd(command)
-            if callback:
-                callback(result)
-        
-        thread = threading.Thread(target=execute)
-        thread.daemon = True
-        thread.start()
-        return thread
-    
-    def upload_file(self, local_path, remote_path):
-        """SFTP Upload via libssh2"""
-        try:
-            if not self.sftp:
-                self.sftp = self.session.sftp_init()
-                
-            # Remote Datei im Schreibmodus öffnen/erstellen
-            mode = LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT
-            remote_file = self.sftp.open(remote_path, mode, 0o644)
-            
-            with open(local_path, 'rb') as local_file:
-                for chunk in iter(lambda: local_file.read(65536), b''):
-                    remote_file.write(chunk)
-                    
-            remote_file.close()
-            return True
-        except Exception as e:
-            print(f"Upload Fehler: {e}")
-            return False
-    
-    def download_file(self, remote_path, local_path):
-        """SFTP Download via libssh2"""
-        try:
-            if not self.sftp:
-                self.sftp = self.session.sftp_init()
-                
-            remote_file = self.sftp.open(remote_path, LIBSSH2_FXF_READ, 0)
-            
-            with open(local_path, 'wb') as local_file:
-                size, data = remote_file.read()
-                while size > 0:
-                    local_file.write(data)
-                    size, data = remote_file.read()
-                    
-            remote_file.close()
-            return True
-        except Exception as e:
-            print(f"Download Fehler: {e}")
-            return False
-    
-    def cmd_python(self, python_code):
-        return self.cmd(f'python3 -c "{python_code}"')
-    
-    def close(self):
-        """Schließt alle Kanäle und Sockets ordnungsgemäß"""
-        try:
-            if self.sftp:
-                self.sftp = None # libssh2 bereinigt SFTP beim Session-Close
-            if self.channel:
-                self.channel.close()
-                self.channel = None
-            if self.sock:
-                self.sock.close()
-                self.sock = None
-        except:
-            pass
-        self.is_connected = False
-        print("🔌 SSH-Verbindung geschlossen")
-    
-    def __enter__(self):
-        self.connect()
-        return self
-    
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        self.close()
-        
-# =============================      
-#  Klasse SSHCLIENT
-# =============================   
-
-'''
-class SSHClient:
-    """
-    #SSH Client Klasse für dauerhafte Verbindung
-    """
-    
-    def __init__(self, host='localhost', port=2222, username='test', password='alpine'):
-        """
-        #Initialisiert die SSH-Verbindung
-        
-        #Args:
-       #     host: Server-Adresse (default: localhost)
-       #      port: SSH-Port (default: 2222)
-       #    username: Benutzername (default: test)
-       #    password: Passwort (default: alpine)
-        """
-        self.host = host
-        self.port = port
-        self.username = username
-        self.password = password
-        self.ssh = None
-        self.shell = None
-        self.is_connected = False
-        self.output_queue = queue.Queue()
-        
-    def connect(self):
-        # Baut die SSH-Verbindung auf
-        try:
-            self.ssh = paramiko.SSHClient()
-            self.ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-            self.ssh.connect(
-                hostname=self.host,
-                port=self.port,
-                username=self.username,
-                password=self.password,
-                timeout=10
-            )
-            self.is_connected = True
-            print(f"✅ SSH verbunden: {self.username}@{self.host}:{self.port}")
-            return True
-        except Exception as e:
-            print(f"❌ SSH Fehler: {e}")
-            return False
-    
-    def cmd(self, command, timeout=30):
-        """
-        #Führt einen Befehl aus und gibt die Ausgabe zurück
-        
-        #Args:
-        #     command: Der auszuführende Befehl
-        #    timeout: Timeout in Sekunden
-            
-        # Returns:
-        #   dict mit 'stdout', 'stderr', 'exit_code'
-        """
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung. Rufe zuerst connect() auf.")
-        
-        try:
-            stdin, stdout, stderr = self.ssh.exec_command(command, timeout=timeout)
-            
-            stdout_text = stdout.read().decode('utf-8', errors='ignore')
-            stderr_text = stderr.read().decode('utf-8', errors='ignore')
-            exit_code = stdout.channel.recv_exit_status()
-            
-            return {
-                'stdout': stdout_text,
-                'stderr': stderr_text,
-                'exit_code': exit_code,
-                'success': exit_code == 0
-            }
-        except Exception as e:
-            return {
-                'stdout': '',
-                'stderr': str(e),
-                'exit_code': -1,
-                'success': False
-            }
-    
-    def cmd_write(self, command, wait_for_prompt=True, timeout=30):
-        """
-        #Sendet einen Befehl (hintereinander ausführbar)
-        
-        #Args:
-        #    command: Der auszuführende Befehl
-        #     wait_for_prompt: Ob auf Prompt gewartet werden soll
-        #   timeout: Timeout in Sekunden
-            
-        # Returns:
-        #   Ausgabe des Befehls
-        """
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung. Rufe zuerst connect() auf.")
-        
-        try:
-            # Shell öffnen (falls nicht vorhanden)
-            if not self.shell:
-                self.shell = self.ssh.invoke_shell()
-                time.sleep(0.5)
-                self._clear_buffer()
-            
-            # Befehl senden
-            self.shell.send(command + '\n')
-            time.sleep(0.3)
-            
-            # Ausgabe lesen
-            output = ""
-            while self.shell.recv_ready():
-                output += self.shell.recv(65535).decode('utf-8', errors='ignore')
-            
-            # Prompt entfernen
-            output = self._clean_output(output, command)
-            
-            return output
-            
-        except Exception as e:
-            return f"Fehler: {e}"
-    
-    def _clear_buffer(self):
-        #Leert den Eingabepuffer
-        if self.shell:
-            while self.shell.recv_ready():
-                self.shell.recv(65535)
-    
-    def _clean_output(self, output, command):
-        #Entfernt den gesendeten Befehl aus der Ausgabe
-        lines = output.split('\n')
-        cleaned = []
-        skip_cmd = True
-        
-        for line in lines:
-            if skip_cmd and command in line:
-                skip_cmd = False
-                continue
-            if not skip_cmd:
-                cleaned.append(line)
-        
-        return '\n'.join(cleaned).strip()
-    
-    def cmd_interactive(self, command, responses=None):
-        
-        Führt interaktive Befehle aus (z.B. sudo, passwd)
-        
-        #Args:
-        #    command: Der Befehl
-        #     responses: Dict mit erwarteten Prompts und Antworten
-        #               z.B. {'password:': 'alpine', 'yes/no:': 'yes'}
-        
-        #Returns:
-        #    Ausgabe
-        
-        if not self.is_connected:
-            raise Exception("Keine SSH-Verbindung")
-        
-        if not self.shell:
-            self.shell = self.ssh.invoke_shell()
-            time.sleep(0.5)
-            self._clear_buffer()
-        
-        self.shell.send(command + '\n')
-        
-        output = ""
-        while True:
-            if self.shell.recv_ready():
-                output += self.shell.recv(65535).decode('utf-8', errors='ignore')
-                
-                # Prüfe auf erwartete Prompts
-                if responses:
-                    for prompt, answer in responses.items():
-                        if prompt.lower() in output.lower():
-                            self.shell.send(answer + '\n')
-                            break
-                
-                # Wenn keine weiteren Prompts erwartet werden
-                if all(prompt.lower() in output.lower() for prompt in responses.keys()):
-                    break
-            
-            time.sleep(0.1)
-        
-        return output
-    
-    def cmd_async(self, command, callback=None):
-        """
-        #Asynchroner Befehl (in eigenem Thread)
-        
-        #Args:
-        #      command: Der Befehl
-        #      callback: Callback-Funktion, die mit dem Ergebnis aufgerufen wird
-        """
-        def execute():
-            result = self.cmd(command)
-            if callback:
-                callback(result)
-        
-        thread = threading.Thread(target=execute)
-        thread.daemon = True
-        thread.start()
-        return thread
-    
-    def upload_file(self, local_path, remote_path):
-        #Uploadet eine Datei
-        try:
-            sftp = self.ssh.open_sftp()
-            sftp.put(local_path, remote_path)
-            sftp.close()
-            return True
-        except Exception as e:
-            print(f"Upload Fehler: {e}")
-            return False
-    
-    def download_file(self, remote_path, local_path):
-        # Downloadet eine Datei
-        try:
-            sftp = self.ssh.open_sftp()
-            sftp.get(remote_path, local_path)
-            sftp.close()
-            return True
-        except Exception as e:
-            print(f"Download Fehler: {e}")
-            return False
-    
-    def cmd_python(self, python_code):
-        #Führt Python-Code direkt aus
-        return self.cmd(f'python3 -c "{python_code}"')
-    
-    def close(self):
-        #Schließt die SSH-Verbindung
-        if self.shell:
-            self.shell.close()
-        if self.ssh:
-            self.ssh.close()
-        self.is_connected = False
-        print("🔌 SSH-Verbindung geschlossen")
-    
-    def __enter__(self):
-        #Für 'with' Statement
-        self.connect()
-        return self
-    
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        #Automatisch schließen bei 'with
-        self.close()
-
-'''
-
-# =============================      
 #  Klasse PipManager 3 (Optimiert mit Connection Check)
 # =============================       
 class PipManager3(MDScreen):
@@ -1050,6 +557,10 @@ class PipManager3(MDScreen):
         self.dialog_text = None
         self.app = None
         self.sm = None
+        
+        #SSH Client holen
+        self.ssh = get_ssh_client()
+        
         Clock.schedule_once(self._set_initial_state)
         Clock.schedule_once(self._setup_theme_monitor)
         
@@ -1059,6 +570,13 @@ class PipManager3(MDScreen):
         	self.sm = self.app.get_sm()
         	
         	print(f"✅ {self.__class__.__name__} - ScreenManager geladen")
+        	
+        	#Verbindung zum ssh aufbauen
+        	if not ssh.connected():
+        	    if not ssh.connect():
+        	        logging.error("❌ SSH Verbindung fehlgeschlagen !!")
+        	        return None
+        	        
         	
         except Exception as e:
         	print(f"❌  {self.__class__.__name__}  Fehler in screens/login/on_start {e}")
@@ -1153,8 +671,6 @@ class PipManager3(MDScreen):
             print(f"API Fehler: {e}")
             
             
-            
-
     def _add_search_result(self, name, online_version, summary):
         container = self.ids.search_container
         
@@ -1505,41 +1021,3 @@ class PipManager3(MDScreen):
         if container.width > scroll_view.width:
             scroll_pos = (target.center_x - (scroll_view.width / 2)) / (container.width - scroll_view.width)
             Animation(scroll_x=max(0, min(1, scroll_pos)), t='out_quad', d=0.3).start(scroll_view)
-            
-            
-#====================================
-# BENUTZUNG
-#====================================
-
-'''
-if __name__ == "__main__":
-    # Beispiel 1: Mit 'with' Statement (automatische Verbindung + Schließen)
-    with SSHClient() as ssh:
-        result = ssh.cmd('whoami')
-        print(f"Benutzer: {result['stdout'].strip()}")
-        
-        result = ssh.cmd('python3 --version')
-        print(f"Python: {result['stdout'].strip()}")
-    
-    # Beispiel 2: Manuelle Steuerung
-    ssh = SSHClient(host='localhost', port=2222, username='test', password='alpine')
-    
-    if ssh.connect():
-        # Einfache Befehle
-        result = ssh.cmd('ls -la')
-        print(result['stdout'])
-        
-        # Interaktiver Befehl
-        output = ssh.cmd_interactive('sudo whoami', responses={'password:': 'alpine'})
-        print(output)
-        
-        # Asynchroner Befehl
-        ssh.cmd_async('sleep 5 && echo "Fertig"', callback=lambda x: print(x))
-        
-        # Python-Code ausführen
-        result = ssh.cmd_python('print(2+2)')
-        print(result['stdout'])
-        
-        ssh.close()
-
-'''

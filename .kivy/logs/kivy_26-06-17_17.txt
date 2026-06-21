@@ -1,0 +1,141 @@
+[INFO   ] Logger: Record log in /storage/emulated/0/Documents/projekte/login_v8/.kivy/logs/kivy_26-06-17_17.txt
+[INFO   ] Kivy: v2.3.1
+[INFO   ] Kivy: Installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivy/__init__.py"
+[INFO   ] Python: v3.13.13 (main, May 12 2026, 00:20:28) [GCC 11.4.0]
+[INFO   ] Python: Interpreter at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/bin/python3"
+[INFO   ] Logger: Purge log fired. Processing...
+[INFO   ] Logger: Purge finished!
+[INFO   ] Factory: 195 symbols loaded
+[INFO   ] Image: Providers: img_tex, img_dds, img_sdl2, img_pil (img_ffpyplayer ignored)
+[INFO   ] Window: Provider: sdl2
+[INFO   ] GL: Using the "OpenGL ES 2" graphics system
+[INFO   ] GL: Backend used <sdl2>
+[INFO   ] GL: OpenGL version <b'OpenGL ES 3.2 v1.r26p0-01eac0.66a08f2668d757b36371f0062427ea04'>
+[INFO   ] GL: OpenGL vendor <b'ARM'>
+[INFO   ] GL: OpenGL renderer <b'Mali-G76 MC4'>
+[INFO   ] GL: OpenGL parsed version: 3, 2
+[INFO   ] GL: Texture max size <8192>
+[INFO   ] GL: Texture max units <16>
+[INFO   ] Window: auto add sdl2 input provider
+[INFO   ] Window: virtual keyboard not allowed, single mode, not docked
+[INFO   ] KivyMD: 2.0.1.dev0, git-Unknown, 2026-04-29 (installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivymd/__init__.py")
+[INFO   ] Text: Provider: sdl2
+[INFO   ] Clipboard: Provider: android
+[DEBUG  ] ❌ load jnius-ERROR:
+Traceback (most recent call last):
+  File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 83, in <module>
+    PythonService.showLog("PYTHON", "Hallo vom Python-Main!")
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'org.kivy.android.PythonService' has no attribute 'showLog'
+
+[INFO   ] 📦 SYSTEM: 1 Elemente;:;UI_ELEMENTS/Elemente erfolgreich registriert.
+[INFO   ] 🔍 SCREEN-LOADER: Suche in /storage/emulated/0/Documents/projekte/login_v8/screens
+[INFO   ] ♻️  Aktualisiere Factory: CustomSidebar
+[INFO   ] ✅ Klasse registriert: CustomSidebar
+[INFO   ] 🎨 KV geladen: terminal_settings.kv
+[INFO   ] ♻️  Aktualisiere Factory: TopSelect
+[INFO   ] ✅ Klasse registriert: TopSelect
+[INFO   ] ♻️  Aktualisiere Factory: TopTool
+[INFO   ] ✅ Klasse registriert: TopTool
+[INFO   ] ♻️  Aktualisiere Factory: Status
+[INFO   ] ✅ Klasse registriert: Status
+[INFO   ] 🎨 KV geladen: sidebar.kv
+[INFO   ] 🎨 KV geladen: status.kv
+[INFO   ] 🎨 KV geladen: settings.kv
+[INFO   ] 🎨 KV geladen: pip_manager.kv
+[INFO   ] 🎨 KV geladen: android_logger.kv
+[INFO   ] 🎨 KV geladen: topselect.kv
+[INFO   ] ♻️  Aktualisiere Factory: SamplesScreen
+[INFO   ] ✅ Klasse registriert: SamplesScreen
+[INFO   ] 🎨 KV geladen: samples.kv
+[INFO   ] ♻️  Aktualisiere Factory: Terminal_SettingScreen
+[INFO   ] ✅ Klasse registriert: Terminal_SettingScreen
+[INFO   ] ♻️  Aktualisiere Factory: PipManager
+[INFO   ] ✅ Klasse registriert: PipManager
+[INFO   ] ♻️  Aktualisiere Factory: PipManager2
+[INFO   ] ✅ Klasse registriert: PipManager2
+[INFO   ] ♻️  Aktualisiere Factory: PipManager3
+[INFO   ] ✅ Klasse registriert: PipManager3
+[INFO   ] ♻️  Aktualisiere Factory: SSHClientWrapper
+[INFO   ] ✅ Klasse registriert: SSHClientWrapper
+[INFO   ] 🎨 KV geladen: toptool.kv
+[INFO   ] 📦 SIDEBAR-LOADER: 10 Components registriert: ['CustomSidebar', 'TopSelect', 'TopTool', 'Status', 'SamplesScreen', 'Terminal_SettingScreen', 'PipManager', 'PipManager2', 'PipManager3', 'SSHClientWrapper']
+[INFO   ] ✅ SSHTerminalScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: SSHTerminalScreen
+[INFO   ] ✅ Klasse registriert: SSHTerminalScreen
+[INFO   ] 🎨 KV geladen: sshclient.kv
+[INFO   ] ✅ PipScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: PipScreen
+[INFO   ] ✅ Klasse registriert: PipScreen
+[INFO   ] 🎨 KV geladen: pip.kv
+[INFO   ] ✅ TermuxScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TermuxScreen
+[INFO   ] ✅ Klasse registriert: TermuxScreen
+[INFO   ] 🎨 KV geladen: termux.kv
+[INFO   ] ✅ LoginScreen2 registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen2
+[INFO   ] ✅ Klasse registriert: LoginScreen2
+[INFO   ] 🎨 KV geladen: login2.kv
+[INFO   ] ✅ LoginScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen
+[INFO   ] ✅ Klasse registriert: LoginScreen
+[INFO   ] 🎨 KV geladen: login.kv
+[INFO   ] ✅ ShowcaseScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: ShowcaseScreen
+[INFO   ] ✅ Klasse registriert: ShowcaseScreen
+[INFO   ] 🎨 KV geladen: showcase.kv
+[INFO   ] ✅ HauptBereich registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: HauptBereich
+[INFO   ] ✅ Klasse registriert: HauptBereich
+[INFO   ] 🎨 KV geladen: haupt.kv
+[INFO   ] ✅ TerminalScreen registriert.
+[DEBUG  ] obj: False
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TerminalScreen
+[INFO   ] ✅ Klasse registriert: TerminalScreen
+[INFO   ] 🎨 KV geladen: terminal.kv
+[INFO   ] 📦 SCREEN-LOADER: 8 Screens registriert: ['SSHTerminalScreen', 'PipScreen', 'TermuxScreen', 'LoginScreen2', 'LoginScreen', 'ShowcaseScreen', 'HauptBereich', 'TerminalScreen']
+[DEBUG  ]  ⚠️ alles importiert!!! 
+[DEBUG  ] 🔍 start MainApp
+[DEBUG  ]  ✅ MainApp init
+[DEBUG  ]  ✅ MainApp init - end
+[DEBUG  ]  ✅ MainApp build
+[DEBUG  ]  🔍 safe load  aufgerufen
+[DEBUG  ]  🔍 file path : /storage/emulated/0/Documents/projekte/login_v8/main_gui.kv
+[INFO   ] GL: NPOT texture support is available
+[WARNING] Deprecated property "<NumericProperty name=padding_x>" of object "<kivymd.uix.label.label.MDLabel object at 0x79ce333070>" was accessed, it will be removed in a future version
+[DEBUG  ]  🔍   safe load  : end
+[DEBUG  ]  ✅ MainApp on_start
+[DEBUG  ]  🔍 outer noch<Screen name='main_content'> geladen!
+[DEBUG  ]   🔍  shared_status_bar
+[DEBUG  ]  🔍  dropdown
+[DEBUG  ]  🔍  sm aktiv
+[DEBUG  ]   🔍  sidebar
+[DEBUG  ] 🔍 Window-Keyboard  ist on_start aktiv!
+[DEBUG  ] 🚀  MainApp  on_start - ende
+[WARNING] Base: Unknown <android> provider
+[INFO   ] Base: Start application main loop
+[WARNING] stderr: Traceback (most recent call last):
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 714, in open_terminal
+[WARNING] stderr:     if not hasattr(activity, method_name):
+[WARNING] stderr:                              ^^^^^^^^^^^
+[WARNING] stderr: NameError: name 'method_name' is not defined
+[WARNING] stderr: 
+[WARNING] stderr: During handling of the above exception, another exception occurred:
+[WARNING] stderr: 
+[WARNING] stderr: Traceback (most recent call last):
+[WARNING] stderr:   File "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/android/runnable.py", line 38, in run
+[WARNING] stderr:     self.func(*self.args, **self.kwargs)
+[WARNING] stderr:     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[WARNING] stderr:   File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 735, in open_terminal
+[WARNING] stderr:     except JavaException as e:
+[WARNING] stderr:            ^^^^^^^^^^^^^
+[WARNING] stderr: NameError: name 'JavaException' is not defined. Did you mean: 'BaseException'?
+[INFO   ] Base: Leaving application in progress...

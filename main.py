@@ -55,7 +55,6 @@ from kivymd.uix.appbar import MDTopAppBar
 from kivy.animation import Animation
 from kivy.metrics import dp
 
-
 from kivymd.uix.button import MDButton, MDButtonText
 from kivymd.uix.label import MDLabel
 from kivymd.uix.screen import MDScreen
@@ -66,10 +65,20 @@ from jnius import autoclass
 from android.permissions import request_permissions, Permission
 from android.storage import primary_external_storage_path
 
-IS_ANDROID = 'android' in sys.platform or 'linux' in sys.platform
+IS_ANDROID = None
+IS_PYDROID = None
+JNIUS_AVAILABLE = False
+PYTHONSERVICE = None
 PYTHONACTIVITY = None
+TERMINALACTIVITY = None
+INTENT = None
 
-if IS_ANDROID:
+
+IS_ANDROID = 'android' in sys.platform or 'linux' in sys.platform
+IS_PYDROID = 'pydroid' in sys.executable.lower() or 'ru.iiec' in sys.executable
+
+
+if IS_ANDROID and not IS_PYDROID:
     try:
         from jnius import autoclass
         from android.runnable import run_on_ui_thread
@@ -108,7 +117,6 @@ LOG_FILE = "/sdcard/python_boot.log"
 
 #ssh = SSHClientWrapper()
 #print(f"Backend: {ssh._backend_type}")
-
 
 
 def write_log(message, level="INFO"):
@@ -209,187 +217,14 @@ except Exception as e:
     components = None
     
     
-    
 _log = False
 __version__ = "1.0.2"
 __package__ = "loginapp2"
 
-logging.debug(" ⚠️ alles importiert!!! ")
+write_log(" ⚠️ alles importiert!!! ")
 
-# ============================================================
-# SSH-TEST
-# ============================================================
 
 from components.sidebar.pip_manager import SSHClientWrapper
-
-# main.py - Nach dem SSH-Test
-# main.py - Korrigierte SSH-Test-Funktion
-def test_ssh_connection():
-    """Testet die SSH-Verbindung und zeigt alle Sessions korrekt an"""
-    write_log("=" * 60)
-    write_log("🔍 Teste SSHClientWrapper...")
-    write_log("=" * 60)
-    
-    try:
-        ssh = SSHClientWrapper(
-            host='localhost',
-            port=2222,
-            username='test',
-            password='alpine'
-        )
-        write_log("✅ SSHClientWrapper erstellt")
-        
-        if ssh.connect():
-            write_log("✅ SSH-Verbindung erfolgreich!")
-            
-            # ★ 1. Test-Befehl
-            write_log("📝 Führe Test-Befehl aus...")
-            result = ssh.cmd("echo 'Hallo vom SSH-Test!'")
-            write_log(f"✅ Ergebnis: {result['stdout']}")
-            
-            # ★ 2. ALLE SESSIONS MIT PS (EINFACHE AUSGABE)
-            write_log("\n" + "=" * 80)
-            write_log("📋 ALLE PROZESSE (ps aux)")
-            write_log("=" * 80)
-            
-            # Einfaches ps aux ohne Parsing - zeigt alles
-            result = ssh.cmd("ps aux")
-            if result['success']:
-                lines = result['stdout'].split('\n')
-                write_log(f"   Gesamt: {len(lines)} Zeilen")
-                write_log("-" * 80)
-                
-                # Zeige ALLE Zeilen
-                for line in lines:
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log(f"   ❌ ps aux fehlgeschlagen: {result['stderr']}")
-            
-            write_log("=" * 80)
-            
-            # ★ 3. NUR BASH/SHELL PROZESSE
-            write_log("\n" + "=" * 80)
-            write_log("📋 SHELL-PROZESSE (bash/sh/zsh)")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("ps aux | grep -E 'bash|sh|zsh' | grep -v grep")
-            if result['success'] and result['stdout']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log("   Keine Shell-Prozesse gefunden")
-            
-            write_log("=" * 80)
-            
-            # ★ 4. NUR SSH-PROZESSE
-            write_log("\n" + "=" * 80)
-            write_log("📋 SSH-PROZESSE")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("ps aux | grep ssh | grep -v grep")
-            if result['success'] and result['stdout']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log("   Keine SSH-Prozesse gefunden")
-            
-            write_log("=" * 80)
-            
-            # ★ 5. ALLE TERMINALS (TTYs) mit who
-            write_log("\n" + "=" * 80)
-            write_log("📋 TERMINAL-SESSIONS (who)")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("who -u")
-            if result['success'] and result['stdout']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log("   Keine Terminal-Sessions gefunden")
-                write_log("   (Versuche: who, w, last)")
-            
-            # ★ 6. Alternative: w (zeigt aktuelle Sessions)
-            write_log("\n" + "=" * 80)
-            write_log("📋 AKTUELLE SESSIONS (w)")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("w")
-            if result['success'] and result['stdout']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log("   Keine Sessions gefunden (w)")
-            
-            write_log("=" * 80)
-            
-            # ★ 7. PID, TTY, NAME mit ps (einfach)
-            write_log("\n" + "=" * 80)
-            write_log("📋 SESSIONS (PID | TTY | NAME)")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("ps -eo pid,tty,comm | grep -E 'bash|sh|zsh|ssh' | grep -v grep")
-            if result['success'] and result['stdout']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            else:
-                write_log("   Keine Sessions gefunden")
-            
-            write_log("=" * 80)
-            
-            # ★ 8. AKTUELLE SHELL-SESSION
-            write_log("\n" + "=" * 80)
-            write_log("📋 AKTUELLE SHELL-SESSION ($$)")
-            write_log("=" * 80)
-            
-            result = ssh.cmd("echo 'PID der aktuellen Shell:' && echo $$ && ps -p $$")
-            if result['success']:
-                for line in result['stdout'].split('\n'):
-                    if line.strip():
-                        write_log(f"   {line}")
-            
-            write_log("=" * 80)
-            
-            # ★ 9. NACHRICHT AN ALLE TERMINALS
-            write_log("\n📝 Sende Nachricht an alle Terminals...")
-            
-            # Methode 1: wall
-            result = ssh.cmd("echo '🔔 Hallo von Pydroid3!' | wall")
-            write_log(f"   wall: {result['stdout']}")
-            
-            # Methode 2: An alle TTYs schreiben
-            result = ssh.cmd("who | awk '{print $2}'")
-            if result['success'] and result['stdout']:
-                ttys = result['stdout'].strip().split('\n')
-                for tty in ttys:
-                    if tty.strip():
-                        ssh.cmd(f"echo '🔔 Hallo von Pydroid3!' > /dev/{tty}")
-                        write_log(f"   ✅ Nachricht an {tty} gesendet")
-            
-            write_log("   ✅ Broadcast-Nachricht gesendet")
-            
-            ssh.close()
-            write_log("\n🔌 Verbindung geschlossen")
-            
-        else:
-            write_log("❌ Verbindung fehlgeschlagen!")
-            write_log("   Tipp: Läuft SSHD im Proot?")
-            
-    except Exception as e:
-        write_log(f"❌ Fehler: {e}")
-        import traceback
-        write_log(traceback.format_exc())
-    
-    write_log("=" * 60)
-    
-    
-# ★ Test ausführen (nach den Imports)
-test_ssh_connection()
 
 
 class MainStructureScreen(MDScreen):
@@ -398,7 +233,7 @@ class MainStructureScreen(MDScreen):
 class MainApp(MDApp):
     def __init__(self, **kw):
         super().__init__(**kw)
-        logging.debug(" ✅ MainApp init")
+        write_log(" ✅ MainApp init")
         # Design-Einstellungen
         self.theme_cls.theme_style = "Dark"
         self.theme_cls.primary_palette = "Blue"
@@ -411,12 +246,10 @@ class MainApp(MDApp):
         self.sm = None
         
         self.back_click_count = 0  # Der Zähler startet bei 0
-        logging.debug(" ✅ MainApp init - end")
-        
         
     def build(self):
         #build MDApp
-        logging.debug(" ✅ MainApp build")
+        write_log(" ✅ MainApp build")
         
         # Root laden
         self.root = self.safe_load_kv("main_gui.kv")
@@ -426,7 +259,7 @@ class MainApp(MDApp):
     def safe_load_kv(self, kv_filename):
         '''Lädt eine KV-Datei, fängt Fehler ab und gibt sie weiß aus.'''
         
-        logging.debug(" 🔍 safe load  aufgerufen")
+        write_log(" 🔍 safe load  aufgerufen")
         
         #verzeichnis von main.py
         #base_path = os.path.dirname(__file__)
@@ -434,7 +267,7 @@ class MainApp(MDApp):
         
         #path + kv_filename
         file_path = os.path.join(base_path, kv_filename)
-        logging.debug(f" 🔍 file path : {file_path}")
+        write_log(f" 🔍 file path : {file_path}")
     
         try:
             if os.path.exists(file_path):
@@ -448,7 +281,7 @@ class MainApp(MDApp):
         except Exception:
             error_info = traceback.format_exc()
             # WICHTIG: Schreibe den Fehler ins Logcat, damit wir ihn lesen können!
-            logging.error(f"❌ KV-PARSER-ERROR:\n{error_info}")
+            write_log(f"❌ KV-PARSER-ERROR:\n{error_info}")
             
             # Gib ein Label zurück, das den Fehler auf dem Handy anzeigt
             return MDLabel(
@@ -459,12 +292,12 @@ class MainApp(MDApp):
                 halign="center"
             )
         finally:
-            logging.debug(f" 🔍   safe load  : end")
+            write_log(f" 🔍   safe load  : end")
         
     
     def on_key_down(self, window, key, scancode, codepoint, modifier):
         #taste betaetigt
-        logging.debug(f" 🔍 Taste gedrückt : {key}")
+        write_log(f" 🔍 Taste gedrückt : {key}")
         if key == 27: # Android Zurück / ESC
             return self.handle_back_button()
         return False
@@ -486,11 +319,11 @@ class MainApp(MDApp):
             if self.sm.current in home_screens:
                 # Zurück zum Home-Screen
                 
-                logging.debug(f" 🔍 Screen current : {self.sm.current}")
+                write_log(f" 🔍 Screen current : {self.sm.current}")
                 
                 self.sm.transition = FadeTransition(duration=.2)
                 #self.sm.current = "ssh_terminal"
-                logging.debug(f" 🔍 Screen current : {self.sm.current}")
+                write_log(f" 🔍 Screen current : {self.sm.current}")
                 
                 return True
                 
@@ -500,13 +333,13 @@ class MainApp(MDApp):
             # 3. Zähler-Logik auf dem Home-Screen
             self.back_click_count += 1
             
-            logging.debug(f" 🔍 Klick : {self.back_click_count}")
+            write_log(f" 🔍 Klick : {self.back_click_count}")
                 
             
             if self.back_click_count < 3: # Ändere die 3 auf 4, wenn du 4 Klicks willst
                 
                 
-                logging.debug(f" 🔍 Noch : {3 - self.back_click_count} mal drücken zum Beenden")
+                write_log(f" 🔍 Noch : {3 - self.back_click_count} mal drücken zum Beenden")
                 return True # App bleibt offen
         
         # Erst wenn der Zähler >= 3 ist, wird False zurückgegeben
@@ -547,27 +380,26 @@ class MainApp(MDApp):
 
     def on_screen_switch(self,screen_name):
         #current change
-        logging.debug(f" 🔍 Screen change switch - {screen_name}")
+        write_log(f" 🔍 Screen change switch - {screen_name}")
         if not self.sm:
             return # Abbrechen
         if self.sm.has_screen(screen_name):
             new_screen=self.sm.get_screen(screen_name)
             if hasattr(new_screen, 'screen_title'):
                 self.topapp.title_text = new_screen.screen_title
-                logging.debug(f" 🔍 Screen change switch  change:  {new_screen.screen_title} ")
+                write_log(f" 🔍 Screen change switch  change:  {new_screen.screen_title} ")
                 
         
     def on_start(self):
-        
-        logging.debug(" ✅ MainApp on_start")
+        write_log(" ✅ MainApp on_start")
         if not self.root:
-            logging.debug(" ❌ Root noch nicht geladen!")
+            write_log(" ❌ Root noch nicht geladen!")
             return
         else:
             outer_sm = self.root.ids.main_content_sm
             
             for screen in outer_sm.screens:
-                logging.debug(f" 🔍 outer noch{ screen} geladen!")
+                write_log(f" 🔍 outer noch{ screen} geladen!")
                 
             if outer_sm:
                 try:
@@ -577,15 +409,15 @@ class MainApp(MDApp):
                     if "shared_top_bar" in self.main_structure.ids:
                          self.topapp= self.main_structure.ids.shared_top_bar
                          #self.topapp.height = "10dp"
-                         logging.debug(f"  🔍  shared_status_bar")
+                         write_log(f"  🔍  shared_status_bar")
         
                          if "dot_button" in self.topapp.ids:
                              self.dropdown = self.topapp.ids.dot_button
-                             logging.debug(f" 🔍  dropdown")
+                             write_log(f" 🔍  dropdown")
                          else:
-                             logging.debug(" ❌ ID dropdown nicht gefunden!")
+                             write_log(" ❌ ID dropdown nicht gefunden!")
                     else:
-                          logging.debug(" ❌ ID topapp nicht gefunden!")
+                          write_log(" ❌ ID topapp nicht gefunden!")
                           
                     
                     if "screen_manager" in self.main_structure.ids:
@@ -593,31 +425,32 @@ class MainApp(MDApp):
                         #alle screen on_start ausgefuhrt
                         for screen in self.sm.screens:
                             if hasattr(screen, "on_start"):
+                                write_log(f"❌ ❌ {screen.name}")
                                 screen.on_start()
             
                         self.sm.transition = FadeTransition(duration=0.5) # 1.0 ist sehr langsam zum Testen
-                        logging.debug(f" 🔍  sm aktiv")
+                        write_log(f" 🔍  sm aktiv")
                     else:
-                        logging.debug(" ❌ ID 'screen_manager' nicht gefunden!")
+                        write_log(" ❌ ID 'screen_manager' nicht gefunden!")
                     
                     if "shared_status_bar" in self.main_structure.ids:
                          self.status =self.main_structure.ids.shared_status_bar
                     else:
-                         logging.debug(" ❌ ID status nicht gefunden!")
+                         write_log(" ❌ ID status nicht gefunden!")
                               
                 except Exception as e:
                     error_detail = traceback.format_exc()
-                    logging.debug(f" ❌ Kritischer Fehler im Screen-Pfad:\n{error_detail}")
-                    logging.debug(f" ❌ Screen 'main_content' nicht gefunden: {e}")
+                    write_log(f" ❌ Kritischer Fehler im Screen-Pfad:\n{error_detail}")
+                    write_log(f" ❌ Screen 'main_content' nicht gefunden: {e}")
             else:
-                logging.debug(" ❌ Äußerer MDScreenManager nicht gefunden!")
+                write_log(" ❌ Äußerer MDScreenManager nicht gefunden!")
             
             if 'nav_drawer' in self.root.ids:
                 self.sidebar = self.root.ids.nav_drawer
                 self.sidebar.opening_time = 0.8 # Etwas schneller ist oft angenehmer
                 self.sidebar.closing_time = 0.2
                 
-                logging.debug(f"  🔍  sidebar")
+                write_log(f"  🔍  sidebar")
             
             if "shared_status_bar" in self.main_structure.ids:
                self.status_bar = self.main_structure.ids.shared_status_bar
@@ -628,9 +461,9 @@ class MainApp(MDApp):
                 
         # Zurück-Taste binden
         #Window.bind(on_keyboard=self.on_key_down)
-        logging.debug("🔍 Window-Keyboard  ist on_start aktiv!")
+        write_log("🔍 Window-Keyboard  ist on_start aktiv!")
         
-        logging.debug("🚀  MainApp  on_start - ende")
+        write_log("🚀  MainApp  on_start - ende")
         
     def get_sm(self):
         #werte abfragen
@@ -645,13 +478,13 @@ class MainApp(MDApp):
         return __version__
     
     def toggle_sidebar(self, toggle):
-        logging.debug(f"🚀 Open Sidebar : {toggle}")
+        write_log(f"🚀 Open Sidebar : {toggle}")
         if self.sidebar:
             self.sidebar.set_state("toggle")
 
     #toggle dark - light
     def toggle_theme(self, condition):
-        logging.debug(f"🚀 Change Theme : {condition}")
+        write_log(f"🚀 Change Theme : {condition}")
         #umschalten dark-light
         self.theme_cls.theme_style = "Dark" if self.theme_cls.theme_style == "Light" else "Light"
         
@@ -663,7 +496,7 @@ class MainApp(MDApp):
         
     def on_kv_post(self, base_widget):
         # ui aufgebaut
-        logging.debug("🔍 Ui-fertig  gebaut !")
+        write_log("🔍 Ui-fertig  gebaut !")
         
         self.is_ready = True
         
@@ -711,7 +544,7 @@ class MainApp(MDApp):
             print(f"❌ Fehler: {e}")
             
     def navigate_to(self, screen_name):
-        logging.debug("🔍 Change screen over navigate_to !")
+        loggingwrite_logange screen over navigate_to !")
         if isinstance (self.sm, MDScreenManager):
             self.sm.current = screen_name
             if self.sidebar:
@@ -836,8 +669,6 @@ class MainApp(MDApp):
                     return False
 
 
-
-
 write_log("=======================")
 
 # ... Deine MainApp Klasse ...
@@ -847,11 +678,9 @@ if __name__ == "__main__":
         pass
     # App starten
     try:
-        logging.debug("🔍 start MainApp")
         write_log(" 🔍 start MainApp")
         MainApp().run()
     except Exception as e:
-        logging.exception("⚠️ MainApp ist abgestürzt:")
         write_log(" ⚠️ MainApp ist abgestürzt:")
     
     write_log(" 🔍 MainApp programm beendet")

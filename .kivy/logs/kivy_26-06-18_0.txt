@@ -1,0 +1,259 @@
+[INFO   ] Logger: Record log in /storage/emulated/0/Documents/projekte/login_v8/.kivy/logs/kivy_26-06-18_0.txt
+[INFO   ] Kivy: v2.3.1
+[INFO   ] Kivy: Installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivy/__init__.py"
+[INFO   ] Python: v3.13.13 (main, May 12 2026, 00:20:28) [GCC 11.4.0]
+[INFO   ] Python: Interpreter at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/bin/python3"
+[INFO   ] Logger: Purge log fired. Processing...
+[INFO   ] Logger: Purge finished!
+[INFO   ] Factory: 195 symbols loaded
+[INFO   ] Image: Providers: img_tex, img_dds, img_sdl2, img_pil (img_ffpyplayer ignored)
+[INFO   ] Window: Provider: sdl2
+[INFO   ] GL: Using the "OpenGL ES 2" graphics system
+[INFO   ] GL: Backend used <sdl2>
+[INFO   ] GL: OpenGL version <b'OpenGL ES 3.2 v1.r26p0-01eac0.66a08f2668d757b36371f0062427ea04'>
+[INFO   ] GL: OpenGL vendor <b'ARM'>
+[INFO   ] GL: OpenGL renderer <b'Mali-G76 MC4'>
+[INFO   ] GL: OpenGL parsed version: 3, 2
+[INFO   ] GL: Texture max size <8192>
+[INFO   ] GL: Texture max units <16>
+[INFO   ] Window: auto add sdl2 input provider
+[INFO   ] Window: virtual keyboard not allowed, single mode, not docked
+[INFO   ] KivyMD: 2.0.1.dev0, git-Unknown, 2026-04-29 (installed at "/data/user/0/ru.iiec.pydroid3/files/aarch64-linux-android/lib/python3.13/site-packages/kivymd/__init__.py")
+[INFO   ] Text: Provider: sdl2
+[INFO   ] Clipboard: Provider: android
+[DEBUG  ] ❌ load jnius-ERROR:
+Traceback (most recent call last):
+  File "/storage/emulated/0/Documents/projekte/login_v8/main.py", line 83, in <module>
+    PythonService.showLog("PYTHON", "Hallo vom Python-Main!")
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'org.kivy.android.PythonService' has no attribute 'showLog'
+
+[INFO   ] 📦 SYSTEM: 1 Elemente;:;UI_ELEMENTS/Elemente erfolgreich registriert.
+[INFO   ] 🔍 SCREEN-LOADER: Suche in /storage/emulated/0/Documents/projekte/login_v8/screens
+[INFO   ] ♻️  Aktualisiere Factory: CustomSidebar
+[INFO   ] ✅ Klasse registriert: CustomSidebar
+[INFO   ] 🎨 KV geladen: terminal_settings.kv
+[INFO   ] ♻️  Aktualisiere Factory: TopSelect
+[INFO   ] ✅ Klasse registriert: TopSelect
+[INFO   ] ♻️  Aktualisiere Factory: TopTool
+[INFO   ] ✅ Klasse registriert: TopTool
+[INFO   ] ♻️  Aktualisiere Factory: Status
+[INFO   ] ✅ Klasse registriert: Status
+[INFO   ] 🎨 KV geladen: sidebar.kv
+[INFO   ] 🎨 KV geladen: status.kv
+[INFO   ] 🎨 KV geladen: settings.kv
+[INFO   ] 🎨 KV geladen: pip_manager.kv
+[INFO   ] 🎨 KV geladen: android_logger.kv
+[INFO   ] 🎨 KV geladen: topselect.kv
+[INFO   ] ♻️  Aktualisiere Factory: SamplesScreen
+[INFO   ] ✅ Klasse registriert: SamplesScreen
+[INFO   ] 🎨 KV geladen: samples.kv
+[INFO   ] ♻️  Aktualisiere Factory: Terminal_SettingScreen
+[INFO   ] ✅ Klasse registriert: Terminal_SettingScreen
+[INFO   ] ♻️  Aktualisiere Factory: PipManager
+[INFO   ] ✅ Klasse registriert: PipManager
+[INFO   ] ♻️  Aktualisiere Factory: PipManager2
+[INFO   ] ✅ Klasse registriert: PipManager2
+[INFO   ] ♻️  Aktualisiere Factory: PipManager3
+[INFO   ] ✅ Klasse registriert: PipManager3
+[INFO   ] ♻️  Aktualisiere Factory: SSHClientWrapper
+[INFO   ] ✅ Klasse registriert: SSHClientWrapper
+[INFO   ] 🎨 KV geladen: toptool.kv
+[INFO   ] 📦 SIDEBAR-LOADER: 10 Components registriert: ['CustomSidebar', 'TopSelect', 'TopTool', 'Status', 'SamplesScreen', 'Terminal_SettingScreen', 'PipManager', 'PipManager2', 'PipManager3', 'SSHClientWrapper']
+[INFO   ] ✅ SSHTerminalScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: SSHTerminalScreen
+[INFO   ] ✅ Klasse registriert: SSHTerminalScreen
+[INFO   ] 🎨 KV geladen: sshclient.kv
+[INFO   ] ✅ PipScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: PipScreen
+[INFO   ] ✅ Klasse registriert: PipScreen
+[INFO   ] 🎨 KV geladen: pip.kv
+[INFO   ] ✅ TermuxScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TermuxScreen
+[INFO   ] ✅ Klasse registriert: TermuxScreen
+[INFO   ] 🎨 KV geladen: termux.kv
+[INFO   ] ✅ LoginScreen2 registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen2
+[INFO   ] ✅ Klasse registriert: LoginScreen2
+[INFO   ] 🎨 KV geladen: login2.kv
+[INFO   ] ✅ LoginScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: LoginScreen
+[INFO   ] ✅ Klasse registriert: LoginScreen
+[INFO   ] 🎨 KV geladen: login.kv
+[INFO   ] ✅ ShowcaseScreen registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: ShowcaseScreen
+[INFO   ] ✅ Klasse registriert: ShowcaseScreen
+[INFO   ] 🎨 KV geladen: showcase.kv
+[INFO   ] ✅ HauptBereich registriert.
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: HauptBereich
+[INFO   ] ✅ Klasse registriert: HauptBereich
+[INFO   ] 🎨 KV geladen: haupt.kv
+[INFO   ] ✅ TerminalScreen registriert.
+[DEBUG  ] obj: False
+[DEBUG  ] obj: True
+[INFO   ] ♻️  Aktualisiere Factory: TerminalScreen
+[INFO   ] ✅ Klasse registriert: TerminalScreen
+[INFO   ] 🎨 KV geladen: terminal.kv
+[INFO   ] 📦 SCREEN-LOADER: 8 Screens registriert: ['SSHTerminalScreen', 'PipScreen', 'TermuxScreen', 'LoginScreen2', 'LoginScreen', 'ShowcaseScreen', 'HauptBereich', 'TerminalScreen']
+[DEBUG  ]  ⚠️ alles importiert!!! 
+[DEBUG  ] starting thread (client mode): 0x2617ecf0
+[DEBUG  ] Local version/idstring: SSH-2.0-paramiko_5.0.0
+[DEBUG  ] Remote version/idstring: SSH-2.0-OpenSSH_10.3
+[INFO   ] Connected (version 2.0, client OpenSSH_10.3)
+[DEBUG  ] === Key exchange possibilities ===
+[DEBUG  ] kex algos: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, ext-info-s, kex-strict-s-v00@openssh.com
+[DEBUG  ] server key: rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256, ssh-ed25519
+[DEBUG  ] client encrypt: chacha20-poly1305@openssh.com, aes128-gcm@openssh.com, aes256-gcm@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr
+[DEBUG  ] server encrypt: chacha20-poly1305@openssh.com, aes128-gcm@openssh.com, aes256-gcm@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr
+[DEBUG  ] client mac: umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1
+[DEBUG  ] server mac: umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1
+[DEBUG  ] client compress: none, zlib@openssh.com
+[DEBUG  ] server compress: none, zlib@openssh.com
+[DEBUG  ] client lang: <none>
+[DEBUG  ] server lang: <none>
+[DEBUG  ] kex follows: False
+[DEBUG  ] === Key exchange agreements ===
+[DEBUG  ] Strict kex mode: True
+[DEBUG  ] Kex: curve25519-sha256@libssh.org
+[DEBUG  ] HostKey: ssh-ed25519
+[DEBUG  ] Cipher: aes128-ctr
+[DEBUG  ] MAC: hmac-sha2-256
+[DEBUG  ] Compression: none
+[DEBUG  ] === End of kex handshake ===
+[DEBUG  ] Resetting outbound seqno after NEWKEYS due to strict mode
+[DEBUG  ] kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+[DEBUG  ] Switch to new keys ...
+[DEBUG  ] Resetting inbound seqno after NEWKEYS due to strict mode
+[DEBUG  ] Adding ssh-ed25519 host key for [localhost]:2222: b'92bae6a007ed1d5bb16c9588091e4caa'
+[DEBUG  ] Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,webauthn-sk-ecdsa-sha2-nistp256@openssh.com', 'publickey-hostbound@openssh.com': b'0', 'ping@openssh.com': b'0', 'agent-forward': b'0'}
+[DEBUG  ] userauth is OK
+[INFO   ] Authentication (password) successful!
+[DEBUG  ] [chan 0] Max packet in: 32768 bytes
+[DEBUG  ] Received global request "hostkeys-00@openssh.com"
+[DEBUG  ] Rejecting "hostkeys-00@openssh.com" global request from server.
+[DEBUG  ] [chan 0] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 0 opened.
+[DEBUG  ] [chan 0] Sesch channel 0 request ok
+[DEBUG  ] [chan 0] EOF received (0)
+[DEBUG  ] [chan 0] EOF sent (0)
+[DEBUG  ] [chan 1] Max packet in: 32768 bytes
+[DEBUG  ] [chan 1] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 1 opened.
+[DEBUG  ] [chan 1] Sesch channel 1 request ok
+[DEBUG  ] [chan 1] EOF received (1)
+[DEBUG  ] [chan 1] EOF sent (1)
+[DEBUG  ] [chan 2] Max packet in: 32768 bytes
+[DEBUG  ] [chan 2] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 2 opened.
+[DEBUG  ] [chan 2] Sesch channel 2 request ok
+[DEBUG  ] [chan 2] EOF received (2)
+[DEBUG  ] [chan 2] EOF sent (2)
+[DEBUG  ] [chan 3] Max packet in: 32768 bytes
+[DEBUG  ] [chan 3] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 3 opened.
+[DEBUG  ] [chan 3] Sesch channel 3 request ok
+[DEBUG  ] [chan 3] EOF received (3)
+[DEBUG  ] [chan 3] EOF sent (3)
+[DEBUG  ] [chan 4] Max packet in: 32768 bytes
+[DEBUG  ] [chan 4] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 4 opened.
+[DEBUG  ] [chan 4] Sesch channel 4 request ok
+[DEBUG  ] [chan 4] EOF received (4)
+[DEBUG  ] [chan 4] EOF sent (4)
+[DEBUG  ] [chan 5] Max packet in: 32768 bytes
+[DEBUG  ] [chan 5] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 5 opened.
+[DEBUG  ] [chan 5] Sesch channel 5 request ok
+[DEBUG  ] [chan 5] EOF received (5)
+[DEBUG  ] [chan 5] EOF sent (5)
+[DEBUG  ] [chan 6] Max packet in: 32768 bytes
+[DEBUG  ] [chan 6] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 6 opened.
+[DEBUG  ] [chan 6] Sesch channel 6 request ok
+[DEBUG  ] [chan 6] EOF received (6)
+[DEBUG  ] [chan 6] EOF sent (6)
+[DEBUG  ] [chan 7] Max packet in: 32768 bytes
+[DEBUG  ] [chan 7] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 7 opened.
+[DEBUG  ] [chan 7] Sesch channel 7 request ok
+[DEBUG  ] [chan 7] EOF received (7)
+[DEBUG  ] [chan 7] EOF sent (7)
+[DEBUG  ] [chan 8] Max packet in: 32768 bytes
+[DEBUG  ] [chan 8] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 8 opened.
+[DEBUG  ] [chan 8] Sesch channel 8 request ok
+[DEBUG  ] [chan 8] EOF received (8)
+[DEBUG  ] [chan 8] EOF sent (8)
+[DEBUG  ] [chan 9] Max packet in: 32768 bytes
+[DEBUG  ] [chan 9] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 9 opened.
+[DEBUG  ] [chan 9] Sesch channel 9 request ok
+[DEBUG  ] [chan 9] EOF received (9)
+[DEBUG  ] [chan 9] EOF sent (9)
+[DEBUG  ] 🔍 start MainApp
+[DEBUG  ]  ✅ MainApp init
+[DEBUG  ]  ✅ MainApp init - end
+[DEBUG  ] EOF in transport thread
+[DEBUG  ]  ✅ MainApp build
+[DEBUG  ]  🔍 safe load  aufgerufen
+[DEBUG  ]  🔍 file path : /storage/emulated/0/Documents/projekte/login_v8/main_gui.kv
+[INFO   ] GL: NPOT texture support is available
+[WARNING] Deprecated property "<NumericProperty name=padding_x>" of object "<kivymd.uix.label.label.MDLabel object at 0x72b552e900>" was accessed, it will be removed in a future version
+[DEBUG  ]  🔍   safe load  : end
+[DEBUG  ]  ✅ MainApp on_start
+[DEBUG  ]  🔍 outer noch<Screen name='main_content'> geladen!
+[DEBUG  ]   🔍  shared_status_bar
+[DEBUG  ]  🔍  dropdown
+[DEBUG  ]  🔍  sm aktiv
+[DEBUG  ]   🔍  sidebar
+[DEBUG  ] 🔍 Window-Keyboard  ist on_start aktiv!
+[DEBUG  ] 🚀  MainApp  on_start - ende
+[WARNING] Base: Unknown <android> provider
+[INFO   ] Base: Start application main loop
+[DEBUG  ] starting thread (client mode): 0x256efc50
+[DEBUG  ] Local version/idstring: SSH-2.0-paramiko_5.0.0
+[DEBUG  ] Remote version/idstring: SSH-2.0-OpenSSH_10.3
+[INFO   ] Connected (version 2.0, client OpenSSH_10.3)
+[DEBUG  ] === Key exchange possibilities ===
+[DEBUG  ] kex algos: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, ext-info-s, kex-strict-s-v00@openssh.com
+[DEBUG  ] server key: rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256, ssh-ed25519
+[DEBUG  ] client encrypt: chacha20-poly1305@openssh.com, aes128-gcm@openssh.com, aes256-gcm@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr
+[DEBUG  ] server encrypt: chacha20-poly1305@openssh.com, aes128-gcm@openssh.com, aes256-gcm@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr
+[DEBUG  ] client mac: umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1
+[DEBUG  ] server mac: umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1
+[DEBUG  ] client compress: none, zlib@openssh.com
+[DEBUG  ] server compress: none, zlib@openssh.com
+[DEBUG  ] client lang: <none>
+[DEBUG  ] server lang: <none>
+[DEBUG  ] kex follows: False
+[DEBUG  ] === Key exchange agreements ===
+[DEBUG  ] Strict kex mode: True
+[DEBUG  ] Kex: curve25519-sha256@libssh.org
+[DEBUG  ] HostKey: ssh-ed25519
+[DEBUG  ] Cipher: aes128-ctr
+[DEBUG  ] MAC: hmac-sha2-256
+[DEBUG  ] Compression: none
+[DEBUG  ] === End of kex handshake ===
+[DEBUG  ] Resetting outbound seqno after NEWKEYS due to strict mode
+[DEBUG  ] kex engine KexCurve25519 specified hash_algo <built-in function openssl_sha256>
+[DEBUG  ] Switch to new keys ...
+[DEBUG  ] Resetting inbound seqno after NEWKEYS due to strict mode
+[DEBUG  ] Adding ssh-ed25519 host key for [localhost]:2222: b'92bae6a007ed1d5bb16c9588091e4caa'
+[DEBUG  ] Got EXT_INFO: {'server-sig-algs': b'ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256,webauthn-sk-ecdsa-sha2-nistp256@openssh.com', 'publickey-hostbound@openssh.com': b'0', 'ping@openssh.com': b'0', 'agent-forward': b'0'}
+[DEBUG  ] userauth is OK
+[INFO   ] Authentication (password) successful!
+[DEBUG  ] Received global request "hostkeys-00@openssh.com"
+[DEBUG  ] Rejecting "hostkeys-00@openssh.com" global request from server.
+[DEBUG  ] [chan 0] Max packet in: 32768 bytes
+[DEBUG  ] [chan 0] Max packet out: 32768 bytes
+[DEBUG  ] Secsh channel 0 opened.
+[DEBUG  ] [chan 0] Sesch channel 0 request ok
+[DEBUG  ] [chan 0] EOF received (0)
+[DEBUG  ] [chan 0] EOF sent (0)

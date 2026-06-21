@@ -1,9 +1,12 @@
 # components/sshclient/sshclient.py
 import threading
 import time
+import logging
 from kivy.clock import Clock
 from kivy.properties import ObjectProperty, StringProperty, BooleanProperty
 from kivy.metrics import dp
+
+from kivymd.app import MDApp
 from kivymd.uix.screen import MDScreen
 from kivymd.uix.boxlayout import MDBoxLayout
 from kivymd.uix.textfield import MDTextField
@@ -38,7 +41,27 @@ class SSHTerminalScreen(MDScreen):
         self.screen_title = "SSH Terminal"
         
         # Status-Updates
-        Clock.schedule_interval(self.update_status, 1.0)
+        #Clock.schedule_interval(self.update_status, 1.0)
+    
+    
+    def on_start(self):
+        #beim start testen ob ssh verbindung vorhanden
+        logging.debug(" 🔴 🔴   start on_start sshclient")
+        try:
+        	self.app = MDApp.get_running_app()
+        	self.sm = self.app.get_sm()
+        	
+        	#Verbindung zum ssh aufbauen
+        	if self.ssh_client and self.ssh_client.is_connected():
+        	    self.is_connected = True
+        	    self.status_text = '🟢 Verbunden'
+        	else:
+        	   self.is_connected = False
+        	   self.status_text = '🔴 Getrennt'
+        	   
+        except Exception as e:
+        	logging.error(f"❌  {self.__class__.__name__}  Fehler in sshclient/login/on_start {e}")
+        	
     
     def update_status(self, dt):
         """Aktualisiert den Verbindungsstatus"""
