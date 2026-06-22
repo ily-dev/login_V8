@@ -4,6 +4,9 @@ import json
 import os
 import sys
 import logging
+import datetime
+
+from typing import Optional
 
 # import paramiko
 
@@ -47,50 +50,44 @@ from kivymd.uix.dialog import (
 from kivymd.uix.button import MDButton, MDButtonText
 
 
+# ★ Logger für SSHManager
+logger = logging.getLogger(__name__)
+
+
 # ★★ Projekt-Root zum Pfad hinzufügen ★★
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
+
+logging.error(f" 🟢 pipmanager {project_root} main??? ")
 # ★★ write_log importieren ★★
 try:
-    from ...main import JNIUS_AVAILABLE, LOG_FILE, PYTHONSERVICE
+    # ★★ Projekt-Root zum Pfad hinzufügen 
+    from config import IS_ANDROID, IS_PYDROID, JNIUS_AVAILABLE, LOG_FILE, write_log
+
 except ImportError:
     # Fallback
     def write_log(message, level="INFO"):
         print(f"[{level}] {message}")
-
-
-def write_log(message, level="INFO"):
-    """Schreibt eine Nachricht in die Log-Datei"""
-    try:
-        with open(LOG_FILE, "a") as f:  # "a" = append (anhängen)
-            timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            f.write(f"{timestamp} - {level}: {message}\n")
         
-        if JNIUS_AVAILABLE:
-            PYTHONSERVICE.showLog(f"Python: {level}", message)
-    except Exception as e:
-        print(f"Log-Fehler: {e}")
-        
+# ★ Jetzt verwendbar:
+write_log("pip_manager geladen", "INFO")
 
-write_log("🎾 pipmanager showlog geladen! ")    
-
-def is_pydroid():
-    # Prüft, ob der Pfad zu Pydroid 
-    return "ru.iiec.pydroid3" in sys.executable or "ru.iiec.pydroid3" in os.environ.get("PATH", "")
- 
 
 # get_ssh_client() wird benötigt, damit alle Teile deiner App die gleiche SSH-Verbindung nutzen und nicht jede Komponente eine eigene Verbindung aufbaut.
 
-_ssh_client = None  # ← Globale Variable (Singleton)
-
+'''
 def get_ssh_client():
-    """Gibt den globalen SSH-Client zurück (Singleton)"""
+    #Gibt den globalen SSH-Client zurück (Singleton)
     global _ssh_client
     if _ssh_client is None:
         _ssh_client = SSHClientWrapper()
     return _ssh_client
+    
+'''
     
 # =============================      
 #  Klasse PipManager (Version 1) - UNVERÄNDERT
@@ -114,6 +111,160 @@ class PipManager2(MDScreen):
         self.app = None
         self.sm = None
         
+
+class SSHManager:
+    """Singleton-Manager für SSH-Client"""
+    
+    _instance = None
+    _ssh_client = None
+    
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+    
+    def __init__(self):
+        if not hasattr(self, '_initialized'):
+            self._initialized = True
+            write_log("🔧 SSHManager initialisiert")
+    
+    def get_client(self):
+        """Gibt den globalen SSH-Client zurück"""
+        if self._ssh_client is None:
+            write_log("📦 Erstelle neuen SSH-Client")
+            self._ssh_client = SSHClientWrapper()
+        return self._ssh_client
+        
+    def _reset_client(self):
+        """Setzt den Client zurück"""
+        if self._ssh_client is not None:
+            try:
+                self._ssh_client.close()
+            except:
+                pass
+            self._ssh_client = None
+            self._is_connected = False
+            write_log("🔄 Client zurückgesetzt")
+    
+    def reset_client(self):
+        """Setzt den Client zurück"""
+        if self._ssh_client is not None:
+            try:
+                self._ssh_client.close()
+                write_log("🔌 Alter Client geschlossen")
+            except Exception as e:
+                write_log(f"⚠️ Fehler beim Schließen: {e}")
+            self._ssh_client = None
+            write_log("🔄 Client zurückgesetzt")
+        return self.get_client()
+    
+
+    def connect(self) -> bool:
+        """Verbindet SSH (mehrmals aufrufbar)"""
+        try:
+            # ★ 1. Prüfen ob schon verbunden
+            if self._ssh_client is not None and self._ssh_client.is_connected():
+                write_log("ℹ️ SSH ist bereits verbunden")
+                return True
+            
+            # ★ 2. Client zurücksetzen (falls vorhanden)
+            self._reset_client()
+            
+            # ★ 3. Neuen Client erstellen und verbinden
+            client = self.get_client()
+            write_log("🔌 Verbinde SSH...")
+            
+            if client.connect():
+                write_log("✅ SSH verbunden")
+                # ★ ★ ★ is_connected auf True setzen ★ ★ ★
+                self._is_connected = True
+                return True
+            else:
+                write_log("❌ SSH Verbindung fehlgeschlagen")
+                self._ssh_client = None
+                self._is_connected = False
+                return False
+                
+        except Exception as e:
+            write_log(f"❌ Fehler beim Connect: {e}")
+            self._ssh_client = None
+            self._is_connected = False
+            return False
+        
+        
+    
+    def disconnect(self) -> bool:
+        """Trennt SSH-Verbindung (Client bleibt erhalten)"""
+        client = self.get_client()
+        
+        if client.is_connected():
+            client.close()
+            write_log("🔌 SSH getrennt (Client bleibt erhalten)")
+            return True
+        else:
+            write_log("ℹ️ SSH ist bereits getrennt")
+            return False
+    
+    def reconnect(self) -> bool:
+        """Trennt und verbindet neu"""
+        write_log("🔄 Reconnect...")
+        self.disconnect()
+        self.reset_client()
+        return self.connect()
+    
+    def is_connected(self) -> bool:
+        """Prüft ob SSH verbunden ist"""
+        client = self.get_client()
+        return client.is_connected()
+    
+    def get_status(self) -> str:
+        """Gibt den Status zurück"""
+        client = self.get_client()
+        return "🟢 Verbunden" if client.is_connected() else "🔴 Getrennt"
+    
+    def get_status_dict(self) -> dict:
+        """Gibt den Status als Dictionary zurück"""
+        client = self.get_client()
+        return {
+            'connected': client.is_connected(),
+            'status_text': self.get_status(),
+            'host': client.host,
+            'port': client.port,
+            'username': client.username
+        }
+
+
+
+# ============================================================
+# ★ KOMPATIBILITÄT: Alte Funktionen (für bestehenden Code)
+# ============================================================
+
+_ssh_manager = SSHManager()
+
+def get_ssh_client():
+    """Kompatibilitätsfunktion: Gibt den Client zurück"""
+    return _ssh_manager.get_client()
+
+def connect_ssh():
+    """Kompatibilitätsfunktion: Verbindet SSH"""
+    return _ssh_manager.connect()
+
+def disconnect_ssh():
+    """Kompatibilitätsfunktion: Trennt SSH"""
+    return _ssh_manager.disconnect()
+
+def reconnect_ssh():
+    """Kompatibilitätsfunktion: Reconnect"""
+    return _ssh_manager.reconnect()
+
+def is_ssh_connected():
+    """Kompatibilitätsfunktion: Prüft Verbindung"""
+    return _ssh_manager.is_connected()
+
+def get_ssh_status():
+    """Kompatibilitätsfunktion: Gibt Status zurück"""
+    return _ssh_manager.get_status()
+    
 # =============================      
 #  Klasse SSHClientWrapper:  mit  jinus
 # =============================   
@@ -126,9 +277,9 @@ class SSHClientWrapper(Widget):
     - Jetzt auch als Kivy-Widget für KV-Integration!
     """
     
-    # ============================================================
+    # =================================
     # KIVY PROPERTIES (für KV-Zugriff)
-    # ============================================================
+    # ==================================
     
     host = StringProperty('localhost')
     port = NumericProperty(2222)
@@ -137,9 +288,9 @@ class SSHClientWrapper(Widget):
     is_connected = BooleanProperty(False)
     status_text = StringProperty('🔴 Getrennt')
     
-    # ============================================================
+    # ==================================
     # INIT
-    # ============================================================
+    # ==================================
     
     def __init__(self, host='localhost', port=2222, username='test', password='alpine', **kwargs):
         """  # ← Docstring EINRÜCKEN!
@@ -240,7 +391,7 @@ class SSHClientWrapper(Widget):
             else:
                 raise RuntimeError(f"Unbekanntes Backend: {self._backend_type}")
         except Exception as e:
-            print(f"❌ Verbindungsfehler: {e}")
+            write_log(f"❌ Verbindungsfehler: {e}")
             return False
     
     def _connect_paramiko(self) -> bool:
@@ -254,10 +405,10 @@ class SSHClientWrapper(Widget):
                 timeout=10
             )
             self._is_connected = True
-            print(f"✅ SSH verbunden (Paramiko): {self.username}@{self.host}:{self.port}")
+            write_log(f"✅ SSH verbunden (Paramiko): {self.username}@{self.host}:{self.port}")
             return True
         except Exception as e:
-            print(f"❌ SSH Fehler (Paramiko): {e}")
+            write_log(f"❌ SSH Fehler (Paramiko): {e}")
             self._is_connected = False
             return False
     
@@ -273,10 +424,10 @@ class SSHClientWrapper(Widget):
             result = self._client.connect()
             self._is_connected = result
             if result:
-                print(f"✅ SSH verbunden (JSch): {self.username}@{self.host}:{self.port}")
+                write_log(f"✅ SSH verbunden (JSch): {self.username}@{self.host}:{self.port}")
             return result
         except Exception as e:
-            print(f"❌ SSH Fehler (JSch): {e}")
+            write_log(f"❌ SSH Fehler (JSch): {e}")
             self._is_connected = False
             return False
     
@@ -436,7 +587,7 @@ class SSHClientWrapper(Widget):
             sftp.close()
             return True
         except Exception as e:
-            print(f"Upload Fehler (Paramiko): {e}")
+            write_log(f"Upload Fehler (Paramiko): {e}")
             return False
     
     def _upload_jnius(self, local_path: str, remote_path: str) -> bool:
@@ -444,7 +595,7 @@ class SSHClientWrapper(Widget):
         try:
             return self._client.uploadFile(local_path, remote_path)
         except Exception as e:
-            print(f"Upload Fehler (JSch): {e}")
+            write_log(f"Upload Fehler (JSch): {e}")
             return False
     
     def download_file(self, remote_path: str, local_path: str) -> bool:
@@ -467,7 +618,7 @@ class SSHClientWrapper(Widget):
             sftp.close()
             return True
         except Exception as e:
-            print(f"Download Fehler (Paramiko): {e}")
+            write_log(f"Download Fehler (Paramiko): {e}")
             return False
     
     def _download_jnius(self, remote_path: str, local_path: str) -> bool:
@@ -475,7 +626,7 @@ class SSHClientWrapper(Widget):
         try:
             return self._client.downloadFile(remote_path, local_path)
         except Exception as e:
-            print(f"Download Fehler (JSch): {e}")
+            write_log(f"Download Fehler (JSch): {e}")
             return False
     
     # ============================================================
@@ -533,7 +684,7 @@ class SSHClientWrapper(Widget):
         
         self._is_connected = False
         self._client = None
-        print("🔌 SSH-Verbindung geschlossen")
+        write_log("🔌 SSH-Verbindung geschlossen")
     
     def __enter__(self):
         self.connect()
@@ -564,22 +715,29 @@ class PipManager3(MDScreen):
         Clock.schedule_once(self._set_initial_state)
         Clock.schedule_once(self._setup_theme_monitor)
         
+        
     def on_start(self):
+        #beim start testen ob ssh verbindung vorhanden
+        write_log(" 🚆🚆 start on_start pipmanager3")
         try:
         	self.app = MDApp.get_running_app()
         	self.sm = self.app.get_sm()
         	
-        	print(f"✅ {self.__class__.__name__} - ScreenManager geladen")
-        	
         	#Verbindung zum ssh aufbauen
-        	if not ssh.connected():
-        	    if not ssh.connect():
-        	        logging.error("❌ SSH Verbindung fehlgeschlagen !!")
-        	        return None
-        	        
-        	
+        	if self.ssh_client and not self.ssh_client.is_connected():
+        	    if self.ssh_client.connect():
+        	        write_log("✅ SSH-Verbindung 🚆🚆 erfolgreich!\n")
+        	        self.is_connected = True
+        	        self.status_text = '🟢 Verbunden'
+        	        return True
+        	    else:  
+        	        self.is_connected = False
+        	        self.status_text = '🔴 Getrennt'
+        	        write_log("❌ Verbindung 🚆🚆  fehlgeschlagen!\n")
+        	        return False
+                
         except Exception as e:
-        	print(f"❌  {self.__class__.__name__}  Fehler in screens/login/on_start {e}")
+        	write_log(f"❌  {self.__class__.__name__}  Fehler in pipmanager3/on_start {e}")
 
 
     # --- Hilfsmethode für Fehlermeldungen (Internet etc.) ---
@@ -771,7 +929,7 @@ class PipManager3(MDScreen):
             # 1. Existiert der Pfad überhaupt?
             logging.debug(f" 🔍  _execute_install  ..{pkg_string}..")
                 
-            if is_pydroid():
+            if IS_PYDROID:
                 process = subprocess.Popen([sys.executable, "-m", "pip" , "install" , pkg_string], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True )
             else:
                 pass
@@ -864,9 +1022,10 @@ class PipManager3(MDScreen):
         try:
             logging.debug(" 🔍 list  _list_installed_packages  ")
             
-            if is_pydroid():
+            if IS_PYDROID:
                 output = subprocess.check_output([sys.executable, '-m', 'pip', 'freeze']).decode('utf-8')
             else:
+                
                 pass
                 
             self.packages = output.splitlines()
@@ -930,7 +1089,7 @@ class PipManager3(MDScreen):
         import sys
         try:
             pass
-            if is_pydroid():
+            if IS_PYDROID:
                 process = subprocess.Popen([sys.executable, '-m', 'pip', 'uninstall', '-y', pkg_name], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             else:
                 pass

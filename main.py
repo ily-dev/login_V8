@@ -55,6 +55,7 @@ from kivymd.uix.appbar import MDTopAppBar
 from kivy.animation import Animation
 from kivy.metrics import dp
 
+
 from kivymd.uix.button import MDButton, MDButtonText
 from kivymd.uix.label import MDLabel
 from kivymd.uix.screen import MDScreen
@@ -65,9 +66,10 @@ from jnius import autoclass
 from android.permissions import request_permissions, Permission
 from android.storage import primary_external_storage_path
 
-IS_ANDROID = None
-IS_PYDROID = None
-JNIUS_AVAILABLE = False
+# main.py
+from config import IS_ANDROID, IS_PYDROID, JNIUS_AVAILABLE, LOG_FILE, write_log, PYTHONSERVICE, PYTHONACTIVITY, TERMINALACTIVITY, INTENT, run_on_ui_thread
+
+'''
 PYTHONSERVICE = None
 PYTHONACTIVITY = None
 TERMINALACTIVITY = None
@@ -76,12 +78,11 @@ INTENT = None
 
 IS_ANDROID = 'android' in sys.platform or 'linux' in sys.platform
 IS_PYDROID = 'pydroid' in sys.executable.lower() or 'ru.iiec' in sys.executable
+'''
 
-
+'''
 if IS_ANDROID and not IS_PYDROID:
     try:
-        from jnius import autoclass
-        from android.runnable import run_on_ui_thread
         JNIUS_AVAILABLE = True
         
         # Klasse laden
@@ -112,15 +113,13 @@ else:
     JNIUS_AVAILABLE = False
 
 
-# Globale Log-Datei
-LOG_FILE = "/sdcard/python_boot.log"
 
-#ssh = SSHClientWrapper()
-#print(f"Backend: {ssh._backend_type}")
+# Globale Log-Datei
+# LOG_FILE = "/sdcard/python_boot.log"
 
 
 def write_log(message, level="INFO"):
-    """Schreibt eine Nachricht in die Log-Datei"""
+    #Schreibt eine Nachricht in die Log-Datei
     try:
         with open(LOG_FILE, "a") as f:  # "a" = append (anhängen)
             timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -135,7 +134,7 @@ def write_log(message, level="INFO"):
 # Log-Datei leeren beim Start
 with open(LOG_FILE, "a") as f:
     f.write(f"=== Python gestartet: {datetime.datetime.now()} ===\n")
-
+'''
 
 # 1. Pfad-Fix für Pydroid 3
 #current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -216,13 +215,15 @@ except Exception as e:
     # App trotzdem starten (Fallback)
     components = None
     
-    
 _log = False
 __version__ = "1.0.2"
 __package__ = "loginapp2"
 
-write_log(" ⚠️ alles importiert!!! ")
+logging.debug(" ⚠️ alles importiert!!! ")
 
+# ====================================
+# SSH-TEST
+# ====================================
 
 from components.sidebar.pip_manager import SSHClientWrapper
 
@@ -233,7 +234,7 @@ class MainStructureScreen(MDScreen):
 class MainApp(MDApp):
     def __init__(self, **kw):
         super().__init__(**kw)
-        write_log(" ✅ MainApp init")
+        logging.debug(" ✅ MainApp init")
         # Design-Einstellungen
         self.theme_cls.theme_style = "Dark"
         self.theme_cls.primary_palette = "Blue"
@@ -246,10 +247,12 @@ class MainApp(MDApp):
         self.sm = None
         
         self.back_click_count = 0  # Der Zähler startet bei 0
+        logging.debug(" ✅ MainApp init - end")
+        
         
     def build(self):
         #build MDApp
-        write_log(" ✅ MainApp build")
+        logging.debug(" ✅ MainApp build")
         
         # Root laden
         self.root = self.safe_load_kv("main_gui.kv")
@@ -259,7 +262,7 @@ class MainApp(MDApp):
     def safe_load_kv(self, kv_filename):
         '''Lädt eine KV-Datei, fängt Fehler ab und gibt sie weiß aus.'''
         
-        write_log(" 🔍 safe load  aufgerufen")
+        logging.debug(" 🔍 safe load  aufgerufen")
         
         #verzeichnis von main.py
         #base_path = os.path.dirname(__file__)
@@ -267,7 +270,7 @@ class MainApp(MDApp):
         
         #path + kv_filename
         file_path = os.path.join(base_path, kv_filename)
-        write_log(f" 🔍 file path : {file_path}")
+        logging.debug(f" 🔍 file path : {file_path}")
     
         try:
             if os.path.exists(file_path):
@@ -281,7 +284,7 @@ class MainApp(MDApp):
         except Exception:
             error_info = traceback.format_exc()
             # WICHTIG: Schreibe den Fehler ins Logcat, damit wir ihn lesen können!
-            write_log(f"❌ KV-PARSER-ERROR:\n{error_info}")
+            logging.error(f"❌ KV-PARSER-ERROR:\n{error_info}")
             
             # Gib ein Label zurück, das den Fehler auf dem Handy anzeigt
             return MDLabel(
@@ -292,12 +295,12 @@ class MainApp(MDApp):
                 halign="center"
             )
         finally:
-            write_log(f" 🔍   safe load  : end")
+            logging.debug(f" 🔍   safe load  : end")
         
     
     def on_key_down(self, window, key, scancode, codepoint, modifier):
         #taste betaetigt
-        write_log(f" 🔍 Taste gedrückt : {key}")
+        logging.debug(f" 🔍 Taste gedrückt : {key}")
         if key == 27: # Android Zurück / ESC
             return self.handle_back_button()
         return False
@@ -319,11 +322,11 @@ class MainApp(MDApp):
             if self.sm.current in home_screens:
                 # Zurück zum Home-Screen
                 
-                write_log(f" 🔍 Screen current : {self.sm.current}")
+                logging.debug(f" 🔍 Screen current : {self.sm.current}")
                 
                 self.sm.transition = FadeTransition(duration=.2)
                 #self.sm.current = "ssh_terminal"
-                write_log(f" 🔍 Screen current : {self.sm.current}")
+                logging.debug(f" 🔍 Screen current : {self.sm.current}")
                 
                 return True
                 
@@ -333,13 +336,13 @@ class MainApp(MDApp):
             # 3. Zähler-Logik auf dem Home-Screen
             self.back_click_count += 1
             
-            write_log(f" 🔍 Klick : {self.back_click_count}")
+            logging.debug(f" 🔍 Klick : {self.back_click_count}")
                 
             
             if self.back_click_count < 3: # Ändere die 3 auf 4, wenn du 4 Klicks willst
                 
                 
-                write_log(f" 🔍 Noch : {3 - self.back_click_count} mal drücken zum Beenden")
+                logging.debug(f" 🔍 Noch : {3 - self.back_click_count} mal drücken zum Beenden")
                 return True # App bleibt offen
         
         # Erst wenn der Zähler >= 3 ist, wird False zurückgegeben
@@ -380,26 +383,27 @@ class MainApp(MDApp):
 
     def on_screen_switch(self,screen_name):
         #current change
-        write_log(f" 🔍 Screen change switch - {screen_name}")
+        logging.debug(f" 🔍 Screen change switch - {screen_name}")
         if not self.sm:
             return # Abbrechen
         if self.sm.has_screen(screen_name):
             new_screen=self.sm.get_screen(screen_name)
             if hasattr(new_screen, 'screen_title'):
                 self.topapp.title_text = new_screen.screen_title
-                write_log(f" 🔍 Screen change switch  change:  {new_screen.screen_title} ")
+                logging.debug(f" 🔍 Screen change switch  change:  {new_screen.screen_title} ")
                 
         
     def on_start(self):
-        write_log(" ✅ MainApp on_start")
+        
+        logging.debug(" ✅ MainApp on_start")
         if not self.root:
-            write_log(" ❌ Root noch nicht geladen!")
+            logging.debug(" ❌ Root noch nicht geladen!")
             return
         else:
             outer_sm = self.root.ids.main_content_sm
             
             for screen in outer_sm.screens:
-                write_log(f" 🔍 outer noch{ screen} geladen!")
+                logging.debug(f" 🔍 outer noch{ screen} geladen!")
                 
             if outer_sm:
                 try:
@@ -409,15 +413,15 @@ class MainApp(MDApp):
                     if "shared_top_bar" in self.main_structure.ids:
                          self.topapp= self.main_structure.ids.shared_top_bar
                          #self.topapp.height = "10dp"
-                         write_log(f"  🔍  shared_status_bar")
+                         logging.debug(f"  🔍  shared_status_bar")
         
                          if "dot_button" in self.topapp.ids:
                              self.dropdown = self.topapp.ids.dot_button
-                             write_log(f" 🔍  dropdown")
+                             logging.debug(f" 🔍  dropdown")
                          else:
-                             write_log(" ❌ ID dropdown nicht gefunden!")
+                             logging.debug(" ❌ ID dropdown nicht gefunden!")
                     else:
-                          write_log(" ❌ ID topapp nicht gefunden!")
+                          logging.debug(" ❌ ID topapp nicht gefunden!")
                           
                     
                     if "screen_manager" in self.main_structure.ids:
@@ -425,32 +429,31 @@ class MainApp(MDApp):
                         #alle screen on_start ausgefuhrt
                         for screen in self.sm.screens:
                             if hasattr(screen, "on_start"):
-                                write_log(f"❌ ❌ {screen.name}")
                                 screen.on_start()
             
                         self.sm.transition = FadeTransition(duration=0.5) # 1.0 ist sehr langsam zum Testen
-                        write_log(f" 🔍  sm aktiv")
+                        logging.debug(f" 🔍  sm aktiv")
                     else:
-                        write_log(" ❌ ID 'screen_manager' nicht gefunden!")
+                        logging.debug(" ❌ ID 'screen_manager' nicht gefunden!")
                     
                     if "shared_status_bar" in self.main_structure.ids:
                          self.status =self.main_structure.ids.shared_status_bar
                     else:
-                         write_log(" ❌ ID status nicht gefunden!")
+                         logging.debug(" ❌ ID status nicht gefunden!")
                               
                 except Exception as e:
                     error_detail = traceback.format_exc()
-                    write_log(f" ❌ Kritischer Fehler im Screen-Pfad:\n{error_detail}")
-                    write_log(f" ❌ Screen 'main_content' nicht gefunden: {e}")
+                    logging.debug(f" ❌ Kritischer Fehler im Screen-Pfad:\n{error_detail}")
+                    logging.debug(f" ❌ Screen 'main_content' nicht gefunden: {e}")
             else:
-                write_log(" ❌ Äußerer MDScreenManager nicht gefunden!")
+                logging.debug(" ❌ Äußerer MDScreenManager nicht gefunden!")
             
             if 'nav_drawer' in self.root.ids:
                 self.sidebar = self.root.ids.nav_drawer
                 self.sidebar.opening_time = 0.8 # Etwas schneller ist oft angenehmer
                 self.sidebar.closing_time = 0.2
                 
-                write_log(f"  🔍  sidebar")
+                logging.debug(f"  🔍  sidebar")
             
             if "shared_status_bar" in self.main_structure.ids:
                self.status_bar = self.main_structure.ids.shared_status_bar
@@ -461,9 +464,9 @@ class MainApp(MDApp):
                 
         # Zurück-Taste binden
         #Window.bind(on_keyboard=self.on_key_down)
-        write_log("🔍 Window-Keyboard  ist on_start aktiv!")
+        logging.debug("🔍 Window-Keyboard  ist on_start aktiv!")
         
-        write_log("🚀  MainApp  on_start - ende")
+        logging.debug("🚀  MainApp  on_start - ende")
         
     def get_sm(self):
         #werte abfragen
@@ -478,13 +481,13 @@ class MainApp(MDApp):
         return __version__
     
     def toggle_sidebar(self, toggle):
-        write_log(f"🚀 Open Sidebar : {toggle}")
+        logging.debug(f"🚀 Open Sidebar : {toggle}")
         if self.sidebar:
             self.sidebar.set_state("toggle")
 
     #toggle dark - light
     def toggle_theme(self, condition):
-        write_log(f"🚀 Change Theme : {condition}")
+        logging.debug(f"🚀 Change Theme : {condition}")
         #umschalten dark-light
         self.theme_cls.theme_style = "Dark" if self.theme_cls.theme_style == "Light" else "Light"
         
@@ -496,7 +499,7 @@ class MainApp(MDApp):
         
     def on_kv_post(self, base_widget):
         # ui aufgebaut
-        write_log("🔍 Ui-fertig  gebaut !")
+        logging.debug("🔍 Ui-fertig  gebaut !")
         
         self.is_ready = True
         
@@ -544,7 +547,7 @@ class MainApp(MDApp):
             print(f"❌ Fehler: {e}")
             
     def navigate_to(self, screen_name):
-        loggingwrite_logange screen over navigate_to !")
+        logging.debug("🔍 Change screen over navigate_to !")
         if isinstance (self.sm, MDScreenManager):
             self.sm.current = screen_name
             if self.sidebar:
@@ -584,9 +587,9 @@ class MainApp(MDApp):
             self.stop()
 
 
-# ============================================================
+# ====================================
 # HILFSFUNKTIONEN (mit JNIUS_AVAILABLE-Prüfung)
-# ============================================================
+# ====================================
 
     def check_if_in_background(self, activity):
         """
@@ -678,13 +681,12 @@ if __name__ == "__main__":
         pass
     # App starten
     try:
+        logging.debug("🔍 start MainApp")
         write_log(" 🔍 start MainApp")
         MainApp().run()
     except Exception as e:
+        logging.exception("⚠️ MainApp ist abgestürzt:")
         write_log(" ⚠️ MainApp ist abgestürzt:")
     
     write_log(" 🔍 MainApp programm beendet")
         
-    
-
-

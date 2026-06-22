@@ -2,6 +2,9 @@
 import threading
 import time
 import logging
+import os, sys
+import datetime
+
 from kivy.clock import Clock
 from kivy.properties import ObjectProperty, StringProperty, BooleanProperty
 from kivy.metrics import dp
@@ -16,8 +19,27 @@ from kivymd.uix.card import MDCard
 from kivymd.uix.scrollview import MDScrollView
 
 # Dein SSH-Client importieren
-from components.sidebar.pip_manager import SSHClientWrapper, get_ssh_client
+from components.sidebar.pip_manager import SSHClientWrapper, SSHManager
 
+# ★★ Projekt-Root zum Pfad hinzufügen ★★
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+    
+logging.error(f" 🎾 sshclient {project_root} main??? ")
+
+# ★★ write_log importieren ★★
+try:
+    # ★★ Projekt-Root zum Pfad hinzufügen 
+    from config import IS_ANDROID, IS_PYDROID, JNIUS_AVAILABLE, LOG_FILE, write_log
+
+except ImportError:
+    # Fallback
+    def write_log(message, level="INFO"):
+        print(f"[{level}] {message}")
+        
+
+write_log("🎾 sshclient showlog geladen! ")    
 class SSHTerminalScreen(MDScreen):
     """
     SSH Terminal Screen für KivyMD
@@ -33,9 +55,10 @@ class SSHTerminalScreen(MDScreen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         
-        # SSH-Client initialisieren
-        if self.ssh_client is None:
-            self.ssh_client = get_ssh_client()
+        
+        # ★ SSHManager verwenden (Singleton)
+        self.ssh_manager = SSHManager()
+        self.ssh_client = self.ssh_manager.get_client()
         
         self.name = "ssh_terminal"
         self.screen_title = "SSH Terminal"
@@ -52,13 +75,18 @@ class SSHTerminalScreen(MDScreen):
         	self.sm = self.app.get_sm()
         	
         	#Verbindung zum ssh aufbauen
-        	if self.ssh_client and self.ssh_client.is_connected():
-        	    self.is_connected = True
-        	    self.status_text = '🟢 Verbunden'
-        	else:
-        	   self.is_connected = False
-        	   self.status_text = '🔴 Getrennt'
-        	   
+        	if self.ssh_client and not self.ssh_client.is_connected():
+        	    if self.ssh_client.connect():
+        	        self.append_output("✅ SSH-Verbindung erfolgreich!\n")
+        	        self.is_connected = True
+        	        self.status_text = '🟢 Verbunden'
+        	        return True
+        	    else:  
+        	        self.is_connected = False
+        	        self.status_text = '🔴 Getrennt'
+        	        self.append_output("❌ Verbindung fehlgeschlagen!\n")
+        	        return False
+                
         except Exception as e:
         	logging.error(f"❌  {self.__class__.__name__}  Fehler in sshclient/login/on_start {e}")
         	
@@ -72,28 +100,55 @@ class SSHTerminalScreen(MDScreen):
             self.is_connected = False
             self.status_text = '🔴 Getrennt'
     
+    '''
     def connect_ssh(self):
-        """Verbindet SSH-Server"""
+        #Verbindet SSH-Server
         if self.ssh_client and not self.ssh_client.is_connected():
             if self.ssh_client.connect():
                 self.append_output("✅ SSH-Verbindung erfolgreich!\n")
-                self.ids.terminal_output.text = ""
+                #self.ids.terminal_output.text = ""
                 return True
             else:
                 self.append_output("❌ Verbindung fehlgeschlagen!\n")
                 return False
         return True
+       ''' 
     
+    def connect_ssh(self):
+        """Verbindet SSH-Server (über SSHManager)"""
+        if self.ssh_manager.connect():
+            self.append_output("✅ SSH-Verbindung erfolgreich!\n")
+            #client neu laden
+            self.ssh_client = self.ssh_manager.get_client()
+            
+            #self.ids.terminal_output.text = ""
+            return True
+        else:
+            self.append_output("❌ Verbindung fehlgeschlagen!\n")
+            return False
+    '''
     def disconnect_ssh(self):
-        """Trennt SSH-Verbindung"""
+        #Trennt SSH-Verbindung
         if self.ssh_client and self.ssh_client.is_connected():
             self.ssh_client.close()
             self.append_output("🔌 Verbindung getrennt\n")
             return True
         return False
+        '''
+    
+    def disconnect_ssh(self):
+        """Trennt SSH-Verbindung (über SSHManager)"""
+        if self.ssh_manager.disconnect():
+            self.append_output("🔌 Verbindung getrennt\n")
+            return True
+        else:
+            self.append_output("⚠️ Keine aktive Verbindung\n")
+            return False
     
     def send_command(self):
         """Sendet Befehl an SSH-Server"""
+        
+        write_log(f"ssh_client: {self.ssh_client} - is_connected: {self.ssh_client.is_connected()}")
         if not self.ssh_client or not self.ssh_client.is_connected():
             self.append_output("❌ Keine SSH-Verbindung!\n")
             return
